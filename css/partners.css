@@ -17,7 +17,11 @@
 .pn-form {
   /* The same measure the embed used, kept so the page's rhythm is unchanged. */
   max-inline-size: 640px;
-  margin-inline: auto;
+  /* It starts at the CONTAINER's reading edge, not centred in it. Centred, the
+     form's right edge in Arabic landed 342px inside the hero, the bar and the
+     footer, which all run on --lx-w — so the one block a visitor actually
+     fills in was the only thing on the page not lining up with anything. */
+  margin-inline: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 30px;
