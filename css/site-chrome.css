@@ -136,14 +136,14 @@
    THE LANDING IS NOT IN THIS GROUP ANY MORE — its bar is the glass one at the
    end of this file. /terms still opens on a dark hero, so a
    light bar over one of those would be the wrong way round. */
-.tm2 .nav,     .tm2 .nav.scrolled {
+.tm2:not(.pn-page) .nav, .tm2:not(.pn-page) .nav.scrolled {
   background: var(--lx-black);
   box-shadow: none;
 }
 /* .lx-foot__col a's two values, so a link reads the same weight in both bars. */
 @media (min-width: 1000px) {
-  .tm2 .nav__links a { color: rgba(255, 255, 255, .62); }
-  .tm2 .nav__links a:hover { color: #fff; }
+  .tm2:not(.pn-page) .nav__links a { color: rgba(255, 255, 255, .62); }
+  .tm2:not(.pn-page) .nav__links a:hover { color: #fff; }
 }
 .tm2 .menu-btn span { background: #fff; }
 /* The same hairline the footer's call/WhatsApp buttons carry. */
@@ -239,6 +239,7 @@
 .ab2 .nav, .ab2 .nav.scrolled,
 .sv2 .nav, .sv2 .nav.scrolled,
 .sb2 .nav, .sb2 .nav.scrolled,
+.pn-page .nav, .pn-page .nav.scrolled,
 .rd2 .nav, .rd2 .nav.scrolled {
   background: rgba(255, 255, 255, .72);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
@@ -251,12 +252,14 @@
 .ab2 .nav.scrolled,
 .sv2 .nav.scrolled,
 .sb2 .nav.scrolled,
+.pn-page .nav.scrolled,
 .rd2 .nav.scrolled { border-block-end-color: rgba(0, 0, 0, .08); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .landing .nav, .landing .nav.scrolled,
   .ab2 .nav, .ab2 .nav.scrolled,
   .sv2 .nav, .sv2 .nav.scrolled,
   .sb2 .nav, .sb2 .nav.scrolled,
+  .pn-page .nav, .pn-page .nav.scrolled,
   .rd2 .nav, .rd2 .nav.scrolled { background: var(--lx-white); }
 }
 
@@ -265,27 +268,32 @@
   .ab2 .nav__links a:hover,
   .sv2 .nav__links a:hover,
   .sb2 .nav__links a:hover,
+  .pn-page .nav__links a:hover,
   .rd2 .nav__links a:hover { color: var(--lx-black); }
 }
 .landing .menu-btn span,
 .ab2 .menu-btn span,
 .sv2 .menu-btn span,
 .sb2 .menu-btn span,
+.pn-page .menu-btn span,
 .rd2 .menu-btn span { background: var(--lx-black); }
 .landing .lang-toggle-group,
 .ab2 .lang-toggle-group,
 .sv2 .lang-toggle-group,
 .sb2 .lang-toggle-group,
+.pn-page .lang-toggle-group,
 .rd2 .lang-toggle-group { border-color: rgba(0, 0, 0, .18); }
 .landing .lang-btn,
 .ab2 .lang-btn,
 .sv2 .lang-btn,
 .sb2 .lang-btn,
+.pn-page .lang-btn,
 .rd2 .lang-btn { color: rgba(0, 0, 0, .7); }
 .landing .lang-btn:hover,
 .ab2 .lang-btn:hover,
 .sv2 .lang-btn:hover,
 .sb2 .lang-btn:hover,
+.pn-page .lang-btn:hover,
 .rd2 .lang-btn:hover { color: var(--lx-black); }
 /* RED, the same primary the hero and the closing slab use (2026-11-25). It
    was black on these light bars — `.nav__cta`'s own cream-on-black would be
@@ -296,11 +304,13 @@
 .ab2 .nav__cta,
 .sv2 .nav__cta,
 .sb2 .nav__cta,
+.pn-page .nav__cta,
 .rd2 .nav__cta { background: var(--lx-red); color: #fff; }
 .landing .nav__cta:hover,
 .ab2 .nav__cta:hover,
 .sv2 .nav__cta:hover,
 .sb2 .nav__cta:hover,
+.pn-page .nav__cta:hover,
 .rd2 .nav__cta:hover { background: #e63208; color: #fff; }
 /* The pill is shared chrome at 14px. The landing's type is on a 4px grid, so
    it takes 16 HERE only — the other four pages keep the 14 they were drawn
@@ -316,6 +326,7 @@
 .ab2 .nav__logo,
 .sv2 .nav__logo,
 .sb2 .nav__logo,
+.pn-page .nav__logo,
 .rd2 .nav__logo { height: 36px; }
 /* The links sit in the MIDDLE of the bar on this page. styles.css pushes them
    toward the nav__end group with an auto margin, which is right for the pages
@@ -327,16 +338,19 @@
 .landing .nav__end,
 .ab2 .nav__brand,
 .ab2 .nav__end,
+.pn-page .nav__brand,
 .rd2 .nav__brand,
 .sv2 .nav__brand,
 .sb2 .nav__brand,
 .sv2 .nav__end,
 .sb2 .nav__end,
+.pn-page .nav__end,
 .rd2 .nav__end { flex: 1 1 0; }
 .landing .nav__end,
 .ab2 .nav__end,
 .sv2 .nav__end,
 .sb2 .nav__end,
+.pn-page .nav__end,
 .rd2 .nav__end { justify-content: flex-end; }
 @media (min-width: 1000px) {
   /* Both, and the second is not redundant: styles.css's English mirror is
@@ -347,6 +361,7 @@
   .ab2 .nav__links,
   .sv2 .nav__links,
   .sb2 .nav__links,
+  .pn-page .nav__links,
   .rd2 .nav__links { margin: 0; }
   html[dir="ltr"] .landing .nav__links,
   html[dir="ltr"] .ab2 .nav__links,
@@ -364,11 +379,13 @@
   .ab2 .nav__links,
   .sv2 .nav__links,
   .sb2 .nav__links,
+  .pn-page .nav__links,
   .rd2 .nav__links { gap: clamp(16px, 2.4vw, 34px); }
   .landing .nav__links a,
   .ab2 .nav__links a,
   .sv2 .nav__links a,
   .sb2 .nav__links a,
+  .pn-page .nav__links a,
   .rd2 .nav__links a { color: #2a2622; font-weight: 400; font-size: 16px; }
 }
 
@@ -388,11 +405,13 @@
   .ab2 .nav__links,
   .sv2 .nav__links,
   .sb2 .nav__links,
+  .pn-page .nav__links,
   .rd2 .nav__links { display: none; }
   .landing .menu-btn,
   .ab2 .menu-btn,
   .sv2 .menu-btn,
   .sb2 .menu-btn,
+  .pn-page .menu-btn,
   .rd2 .menu-btn { display: flex; }
 }
 

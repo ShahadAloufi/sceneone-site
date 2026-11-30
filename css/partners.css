@@ -1,10 +1,18 @@
 /* /partners — the meeting-request form.
    Page-specific, like checkout.css and readers-v2.css: the page's chrome and
    type come from terms-v2.css, and only the form is new. The field treatment
-   deliberately echoes /submit (white card on cream, 12px radius, red focus
+   deliberately echoes /submit (outlined, no fill, 12px radius, red focus
    ring) so the two forms on the site read as one hand — but it is written out
    here rather than borrowed, because submit-v2.css scopes everything to .sb2
    and carries a whole page's worth of layout with it. */
+
+/* ⚠️ The page ground is WHITE, overriding terms-v2.css's
+   `.tm2 { background: var(--lx-cream) }`. This page borrows /terms' document
+   chrome but not its cream, which was reading as a grey panel behind the
+   form. SCOPED to .pn-page: /terms and /privacy share .tm2 and are cream by
+   design. The fields below lost their fill in the same change — on a white
+   page a white field is invisible. */
+.tm2.pn-page { background: var(--lx-white); }
 
 .pn-form {
   /* The same measure the embed used, kept so the page's rhythm is unchanged. */
@@ -55,6 +63,10 @@
    question itself. */
 .pn-field .pn-opt { font-weight: 400; color: var(--lx-muted, #8a8178); }
 
+/* ⚠️ NO FILL, and a visible outline — the same treatment /submit took when
+   its palette inverted. The page is WHITE here (see .tm2.pn-page above), so a
+   white field on it would be invisible; and the raised box-shadow went with
+   the fill, since a lifted edge on a flat field reads as a seam. */
 .pn-field input[type="text"],
 .pn-field input[type="email"],
 .pn-field textarea {
@@ -62,13 +74,12 @@
   box-sizing: border-box;
   min-block-size: 58px;
   padding-inline: 20px;
-  border: 1px solid transparent;
+  border: 1px solid var(--lx-line);
   border-radius: 12px;
-  background: var(--lx-white, #fff);
+  background: transparent;
   color: var(--lx-black);
   font-family: var(--font-body);
   font-size: 16px;                 /* below 16 and iOS zooms the page on focus */
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 .pn-field textarea {
@@ -100,10 +111,9 @@ html[dir="rtl"] .pn-field input[dir="ltr"] { text-align: right; }
   min-block-size: 58px;
   padding-inline: 20px;
   padding-block: 12px;             /* a wrapped option grows instead of clipping */
-  border: 1px solid transparent;
+  border: 1px solid var(--lx-line);
   border-radius: 12px;
-  background: var(--lx-white, #fff);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  background: transparent;
   cursor: pointer;
   transition: border-color 180ms ease;
 }
@@ -120,6 +130,8 @@ html[dir="rtl"] .pn-field input[dir="ltr"] { text-align: right; }
 }
 .pn-choice input:checked ~ .pn-choice__dot {
   background: var(--lx-red);
+  /* The ring is the PAGE showing through, so it tracks the page ground, not
+     the field — the field has no fill any more. */
   box-shadow: inset 0 0 0 3px var(--lx-white, #fff);
 }
 .pn-choice:has(input:checked) { border-color: var(--lx-red); }
