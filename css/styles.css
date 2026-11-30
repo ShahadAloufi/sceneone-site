@@ -2812,29 +2812,27 @@ html[dir="ltr"] .toc button { text-align: left; }
   color: #000;
   transition: color .2s ease;
 }
-/* The page you are already on: the accent, plus a dot, as the design has it.
-   The dot is drawn here rather than set in the markup so the six rows stay
+/* The page you are already on takes the accent, on the label and on the
+   chevron. Set here rather than in the markup, so the five rows stay
    identical and only this rule knows which one is current. */
 .overlay__links a[aria-current="page"] .overlay__label { color: #cd2e07; }
-.overlay__links a[aria-current="page"] .overlay__label::after {
-  content: "";
-  display: inline-block;
-  vertical-align: middle;
-  inline-size: 8px;
-  block-size: 8px;
-  margin-inline-start: 10px;
-  border-radius: 50%;
-  background: #cd2e07;
-}
+/* No dot. The artboard marks the current row with the red LABEL and the red
+   chevron and nothing else; the dot belonged to the previous design, and
+   beside a red arrow it reads as a second marker for the same fact. */
+/* A drawn chevron, not the ← glyph this used to set: the artboard's is
+   16px on a 1.6 round-cap stroke, and a text arrow renders at whatever
+   weight and terminal the font happens to give it. It inherits `color`, so
+   the current row's red below is the only rule that needs to know. */
 .overlay__go {
   margin-inline-start: auto;
-  font-size: 18px;
-  font-weight: 300;
-  color: #7a736a;
-  line-height: 1;
+  display: inline-flex;
+  color: #a8a29a;
+  line-height: 0;
 }
-/* The glyph points the way the page reads, so it turns with the direction. */
-html[dir="ltr"] .overlay__go { transform: scaleX(-1); display: inline-block; }
+.overlay__go svg { inline-size: 16px; block-size: 16px; display: block; }
+.overlay__links a[aria-current="page"] .overlay__go { color: #cd2e07; }
+/* It points the way the page reads, so it turns with the direction. */
+html[dir="ltr"] .overlay__go { transform: scaleX(-1); }
 
 /* ---- the foot ---- */
 
