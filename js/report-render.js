@@ -76,7 +76,7 @@
               "Production Feasibility": "Production Feasibility", "Treatment Clarity": "Presentation & Format" },
       market_l: { audience: "Audience", genreDemand: "Genre and demand", pathBuyers: "Path and buyers", budgetCeiling: "Budget and ceiling", regional: "Regional potential", net: "Net",
                   tPath: "Path and potential partners", tBudget: "Budget and production ceiling", tReach: "Reach potential",
-                  tProduction: "Production considerations", tMarketPos: "Market & audience positioning" },
+                  tProduction: "Production Scale & Budget", tMarketPos: "Market & audience positioning" },
       glance_l: { "Premise & Theme": "Premise & Theme", "Hook": "Hook", "Stakes & Plot": "Stakes & Plot", "Character": "Character", "Dialogue": "Dialogue", "Structure & Pace": "Structure & Pace", "Producibility": "Producibility", "Overall presentation": "Overall presentation",
                  "Narrative Clarity": "Narrative clarity", "Character Basics": "Character (fundamentals)", "Emotional Journey": "Emotional journey",
                  "Story Structure": "Overall story structure", "Screenplay Potential": "Screenplay development potential", "Market Viability": "Market viability",
@@ -114,7 +114,7 @@
               "Production Feasibility": "قابلية الإنتاج", "Treatment Clarity": "العرض والتنسيق" },
       market_l: { audience: "الجمهور المستهدف", genreDemand: "النوع والطلب في السوق", pathBuyers: "مسار المشروع والجهات المشترية", budgetCeiling: "الميزانية وسقف الإيرادات المتوقع", regional: "إمكانات الانتشار الإقليمي", net: "الخلاصة",
                   tPath: "مسار المشروع والجهات المحتملة", tBudget: "الميزانية وسقف الإنتاج", tReach: "إمكانات الانتشار",
-                  tProduction: "قابلية الإنتاج", tMarketPos: "الموقع السوقي والجمهور المستهدف" },
+                  tProduction: "الحجم الإنتاجي والميزانية", tMarketPos: "الموقع السوقي والجمهور المستهدف" },
       glance_l: { "Premise & Theme": "الفكرة والموضوع", "Hook": "عنصر الجذب", "Stakes & Plot": "الرهانات الدرامية والحبكة", "Character": "الشخصيات", "Dialogue": "الحوار", "Structure & Pace": "البناء الدرامي والإيقاع", "Producibility": "قابلية الإنتاج", "Overall presentation": "العرض العام",
                  "Narrative Clarity": "وضوح الرؤية السردية", "Character Basics": "الشخصيات (الأساسيات)", "Emotional Journey": "الرحلة العاطفية",
                  "Story Structure": "البناء العام للقصة", "Screenplay Potential": "قابلية التطوير لسيناريو", "Market Viability": "الجدوى السوقية",
@@ -195,11 +195,15 @@
   // Overview, Creative Assessment, Development & Industry Outlook.
   //
   // NINE points under V2. It was eight: "Production Feasibility" came back as
-  // a point of its own, which needs care — "tProduction" in the market block
-  // below asks a neighbouring question. The point is the story's own
-  // production demands as the treatment implies them; the market note is
-  // audience and industry fit. Market viability and overall presentation
-  // left the scorecard on purpose: production complexity and commercial fit are
+  // a point of its own, and that forced the market note beside it to say what
+  // it actually is. ⚠️ "tProduction" was labelled «قابلية الإنتاج» — the SAME
+  // Arabic as the new point — so a reader met one phrase twice with nothing to
+  // tell them apart. It reads «الحجم الإنتاجي والميزانية» / "Production Scale
+  // & Budget" now, which is what the note has held since it absorbed the old
+  // "tBudget" (see legacyMarket): scale, locations and the budget ceiling.
+  // The POINT is the story's own production demands as the treatment implies
+  // them; the NOTE is what producing it at that scale would cost.
+  // Market viability and overall presentation left the scorecard on purpose: production complexity and commercial fit are
   // not measures of story quality, and rating them alongside premise and
   // character let a difficult independent film score badly for being difficult.
   // They are discussed as prose in Part III instead. The hook and the
@@ -218,7 +222,7 @@
     // the same thing as the overall "what needs development" note below it, so a
     // treatment was written twice and its writer read the same advice twice.
     market: [
-      { k: "tProduction", label: "Production considerations" },
+      { k: "tProduction", label: "Production Scale & Budget" },
       { k: "tMarketPos", label: "Market & audience positioning" }
     ],
     glanceOpts: TREATMENT_OPTS,

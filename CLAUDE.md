@@ -1124,11 +1124,17 @@ the desktop design itself all still hold.
 - **Still ONE score and ONE textarea per criterion.** `scores: false` stands —
   the brief assumes a numeric scale, but treatments have had none since
   2026-10-31 and that decision was not reopened.
-- ⚠️ **«قابلية الإنتاج» now appears TWICE in the reader's view** — as criterion
-  08 and as the market note `tProduction`, which carries the identical Arabic
-  label. The brief says to distinguish them (the criterion is the story's own
-  production demands; the note is audience and industry fit), but nothing on
-  screen says which is which. **The market note's Arabic label wants changing.**
+- **The market note `tProduction` was RENAMED, same day, to resolve a clash the
+  new criterion created.** It was labelled «قابلية الإنتاج» — the same
+  Arabic as point 08 — so a reader met one phrase twice with nothing to tell
+  them apart. It reads «الحجم الإنتاجي والميزانية» / "Production Scale &
+  Budget" now, which is **what the note has actually held since it absorbed the
+  old `tBudget`** (see `legacyMarket`): scale, locations and the budget ceiling.
+  The POINT is the story's own production demands as the treatment implies them;
+  the NOTE is what producing it at that scale would cost.
+  **Only the labels moved** — the stored key is still `tProduction`, so no
+  coverage needed migrating. Verified: no treatment label now equals any other
+  in either language.
 - ⚠️ **This rewrites already-delivered treatment reports.** They render live from
   stored data, as every wording change here has. The brief asks that delivered
   reports keep their original wording; that needs a stored rubric version and
