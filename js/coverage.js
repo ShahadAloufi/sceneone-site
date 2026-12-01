@@ -129,6 +129,37 @@
       saving: "Saving…", saved: "Saved", saveFailed: "Save failed", loaded: "Loaded", newCov: "New coverage", viewOnly: "View only",
       hintOverride: function (a) { return "Overriding the suggested " + a; }, hintManual: "Manual rating", hintAuto: "Using the suggested score",
       evalPh: function (n) { return "Your assessment of " + n + "."; },
+      /* ---- V2 treatment rubric: the reader's own guidance (2026-11-26) ----
+         READER-ONLY, and that is a visibility rule, not a styling one: these
+         are the questions the point is asking, and they are built into the
+         WORKSPACE only. report-render.js never sees them, so they cannot
+         reach the writer's report or the PDF.
+         Keyed by the canonical English point name, like every other map in
+         this file — a point with no entry simply shows no guidance. */
+      evalGuide: {
+        "Concept & Theme": "Is the idea clear? And does the work's theme take shape through the story itself?",
+        "Hook": "What makes the premise compelling, and what keeps a reader with the story?",
+        "Originality": "What is particular about the vision, the treatment and the world of the story?",
+        "Stakes, Conflict & Plot": "Is the conflict clear? Do the stakes rise, and do events follow one another causally?",
+        "Characters & Arcs": "One integrated assessment. The questions below are prompts, not a form to fill in.",
+        "Cinematic Treatment": "Do the events carry the potential to be realised visually and told cinematically?",
+        "Structure & Momentum": "Does the dramatic line develop coherently and in balance?",
+        "Production Feasibility": "What production potential and challenges does the treatment imply?",
+        "Treatment Clarity": "Is the treatment clear, as complete as this stage requires, and easy to read?"
+      },
+      // Six prompts under the character point, in a closed disclosure. They are
+      // ONE assessment, deliberately — six required boxes is the shape this
+      // replaced.
+      charGuideT: "Guiding questions",
+      charGuide: [
+        ["Desire", "What does the character want? Do they hold a clear dramatic goal?"],
+        ["Need", "What does the character need to understand or change in themselves?"],
+        ["Motivation", "Do their decisions come from motives that are understandable and consistent?"],
+        ["Agency", "Do their choices shape the course of events, or only react to them?"],
+        ["Character arc", "How does the character change from beginning to end? Does their change \u2014 or their constancy \u2014 serve the story?"],
+        ["Character voice", "Does each main character hold a perspective, a behaviour and a way of expressing themselves that sets them apart?"]
+      ],
+      charPh: "Write one integrated assessment of the characters and their arcs, drawing on examples from the treatment.",
       tComplete: "Coverage marked complete", tReopened: "Coverage reopened", tDlFail: "Couldn't create the download link.",
       finalizeHint: "Fill in every section (except Market) to finish.",
       scoresHint: "Give every evaluation point a score (1–5) first.",
@@ -205,6 +236,28 @@
       // Contract the preposition ل with a leading definite article ال → لل
       // (e.g. "الفكرة" → "تقييمك للفكرة"), otherwise just prefix ل.
       evalPh: function (n) { n = String(n); return "تقييمك ل" + (n.slice(0, 2) === "ال" ? n.slice(1) : n) + "."; },
+      // V2 treatment rubric — القارئ وحده يرى هذه الأسئلة. See the English copy.
+      evalGuide: {
+        "Concept & Theme": "هل الفكرة واضحة؟ وهل يتجسد موضوع العمل من خلال القصة؟",
+        "Hook": "ما الذي يجعل الفرضية مثيرة للاهتمام ويحفز المتلقي على متابعة القصة؟",
+        "Originality": "ما خصوصية الرؤية والمعالجة والعالم القصصي؟",
+        "Stakes, Conflict & Plot": "هل الصراع واضح؟ وهل تتصاعد الرهانات وتتصل الأحداث سببيًا؟",
+        "Characters & Arcs": "تقييم واحد متكامل. الأسئلة أدناه استرشادية، وليست حقولًا تُملأ.",
+        "Cinematic Treatment": "هل تحمل الأحداث إمكانات للتجسيد البصري والسرد السينمائي؟",
+        "Structure & Momentum": "هل يتطور المسار الدرامي بصورة متماسكة ومتوازنة؟",
+        "Production Feasibility": "ما الإمكانات والتحديات الإنتاجية المتوقعة من المعالجة؟",
+        "Treatment Clarity": "هل المعالجة واضحة ومكتملة بالقدر المطلوب لهذه المرحلة وسهلة القراءة؟"
+      },
+      charGuideT: "أسئلة استرشادية",
+      charGuide: [
+        ["الرغبة", "ماذا تريد الشخصية؟ وهل تمتلك هدفًا دراميًا واضحًا؟"],
+        ["الاحتياج الداخلي", "ما الذي تحتاج الشخصية إلى فهمه أو تغييره في نفسها؟"],
+        ["الدافع", "هل تنبع قرارات الشخصية من دوافع مفهومة ومتسقة؟"],
+        ["الفاعلية", "هل تؤثر اختيارات الشخصية في مسار الأحداث أم تكتفي بالتفاعل معها؟"],
+        ["التحول", "كيف تتغير الشخصية من بداية العمل إلى نهايته؟ وهل يخدم تحولها أو ثباتها القصة؟"],
+        ["صوت الشخصية", "هل تمتلك كل شخصية رئيسية منظورًا وسلوكًا وطريقة تعبير تميزها عن غيرها؟"]
+      ],
+      charPh: "اكتب تقييمًا متكاملًا للشخصيات وتحولاتها، مستعينًا بأمثلة من المعالجة.",
       tComplete: "تم وضع علامة اكتمال التقييم", tReopened: "أُعيد فتح التقييم", tDlFail: "تعذّر إنشاء رابط التحميل.",
       finalizeHint: "املأ كل قسم (عدا السوق) لإكمال التقييم.",
       scoresHint: "اختر درجة (١–٥) لكل نقطة تقييم أولاً.",
@@ -717,10 +770,26 @@
       var b = document.createElement("div"); b.className = "eval-block";
       var sc = "";
       if (hasScores()) { for (var i = 1; i <= 5; i++) sc += '<button data-s="' + i + '">' + i + "</button>"; }
+      // The point's own guiding question, and — on the character point — the
+      // six prompts behind a closed disclosure. Reader-only: built here and
+      // never handed to the renderer, so the writer's report cannot show them.
+      // A point with no entry in evalGuide renders none of this.
+      var u = UI[UILANG];
+      var guide = (u.evalGuide && u.evalGuide[name]) || "";
+      var gh = guide ? '<p class="eval-guide">' + esc(guide) + "</p>" : "";
+      if (name === "Characters & Arcs" && u.charGuide) {
+        gh += '<details class="eval-guide__more"><summary>' + esc(u.charGuideT) + "</summary><dl>" +
+          u.charGuide.map(function (q) {
+            return "<dt>" + esc(q[0]) + "</dt><dd>" + esc(q[1]) + "</dd>";
+          }).join("") + "</dl></details>";
+      }
+      // The character point asks for one integrated assessment, so it says so
+      // in the box rather than taking the generic "Your assessment of …".
+      var ph = (name === "Characters & Arcs" && u.charPh) ? u.charPh
+             : (hasScores() ? u.evalPh(lbl) : "");
       b.innerHTML = '<div class="eval-head"><span class="name">' + esc(lbl) + "</span>" +
-        (sc ? '<span class="score">' + sc + "</span>" : "") + "</div>" +
-        (hasScores() ? '<textarea placeholder="' + esc(UI[UILANG].evalPh(lbl)) + '"></textarea>'
-                     : "<textarea></textarea>");
+        (sc ? '<span class="score">' + sc + "</span>" : "") + "</div>" + gh +
+        (ph ? '<textarea placeholder="' + esc(ph) + '"></textarea>' : "<textarea></textarea>");
       ei.appendChild(b);
       var ta = b.querySelector("textarea");
       ta.value = state.coverage.eval[name].text;

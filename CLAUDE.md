@@ -1094,6 +1094,52 @@ the desktop design itself all still hold.
     left in place deliberately rather than deleted.
 
 
+**Recently shipped (2026-12-01) — the treatment rubric, V2:**
+
+- **NINE criteria, from the owner's «Treatment Coverage V2» brief**, replacing the
+  eight of 2026-10-31: Concept & Theme · Hook · Originality · Stakes & Plot ·
+  Characters & Character Arcs · Cinematic Treatment · Structure & Pacing ·
+  Production Feasibility · Presentation & Format.
+- **Three keys MOVED, four were relabelled in place, and the split matters.**
+  `Premise & Theme` is the SCRIPT's key, so relabelling it would have changed the
+  screenplay rubric, which V2 must not touch — hence new treatment-only keys
+  `Concept & Theme`, `Cinematic Treatment` and `Production Feasibility`.
+  `Stakes, Conflict & Plot`, `Characters & Arcs`, `Structure & Momentum` and
+  `Treatment Clarity` keep their stored identifiers and carry new labels; all
+  four were treatment-only already. **Verified: `SCRIPT_SCHEMA` is unchanged,
+  Dialogue included.**
+- **No pre-V2 treatment loses a word.** `TREATMENT_SCHEMA.legacy` carries
+  `Premise & Theme` → Concept & Theme and `Genre, Tone & Cinematic Potential` →
+  Cinematic Treatment, text and scorecard level both. `Production Feasibility`
+  is new and has no legacy source, so an old coverage has nothing under it and
+  `render()` drops a point with neither score nor text — no delivered report
+  grows an empty section.
+- **The guiding questions are READER-ONLY, and that is a visibility rule.** One
+  question per criterion, plus six prompts (الرغبة · الاحتياج الداخلي · الدافع ·
+  الفاعلية · التحول · صوت الشخصية) in a collapsed `<details>` on the character
+  point. They live in `UI.evalGuide` / `UI.charGuide` in `js/coverage.js` and
+  `report-render.js` never sees them — verified: the renderer contains no
+  reference and a rendered report carries none of the markup. **Keep it that
+  way; do not move them into a label map.**
+- **Still ONE score and ONE textarea per criterion.** `scores: false` stands —
+  the brief assumes a numeric scale, but treatments have had none since
+  2026-10-31 and that decision was not reopened.
+- ⚠️ **«قابلية الإنتاج» now appears TWICE in the reader's view** — as criterion
+  08 and as the market note `tProduction`, which carries the identical Arabic
+  label. The brief says to distinguish them (the criterion is the story's own
+  production demands; the note is audience and industry fit), but nothing on
+  screen says which is which. **The market note's Arabic label wants changing.**
+- ⚠️ **This rewrites already-delivered treatment reports.** They render live from
+  stored data, as every wording change here has. The brief asks that delivered
+  reports keep their original wording; that needs a stored rubric version and
+  versioned label maps, and was NOT built.
+- **Not done from the brief:** assessment scope and version, the Story Overview
+  restructure, the Overall Assessment field moves, the market reorganisation,
+  structured development notes, multi-resource references, verdict rationale and
+  definitions, and the writer/internal preview modes. The last three need schema
+  and API work — `/api/report` and `/api/review-coverage` enforce writer-facing
+  visibility server-side.
+
 **Recently shipped (2026-10-31) — the treatment coverage restructure:**
 
 - **The treatment report is now three parts** (Project Overview / Creative Assessment /

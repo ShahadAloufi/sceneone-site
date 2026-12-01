@@ -64,18 +64,26 @@
       eval: { "Premise & Theme": "Premise & Theme", "Hook": "Hook", "Stakes & Plot": "Stakes & Plot", "Character": "Character", "Dialogue": "Dialogue", "Structure & Pace": "Structure & Pace", "Producibility": "Producibility", "Presentation": "Presentation",
               "Narrative Clarity": "Narrative clarity", "Character Basics": "Character (fundamentals)", "Emotional Journey": "Emotional journey",
               "Story Structure": "Overall story structure", "Screenplay Potential": "Screenplay development potential", "Market Viability": "Market viability", "Overall presentation": "Overall presentation",
-              "Originality": "Originality", "Hook & Originality": "Hook & originality", "Stakes, Conflict & Plot": "Stakes, conflict & plot", "Characters & Arcs": "Characters & arcs",
-              "Structure & Momentum": "Structure & narrative momentum", "Genre, Tone & Cinematic Potential": "Genre, tone & cinematic potential",
-              "Treatment Clarity": "Treatment clarity & presentation" },
+              "Originality": "Originality",
+              // The TREATMENT rubric (V2, 2026-11-26). Every key below this
+              // line is treatment-only except Hook and Originality, which are
+              // the same question the script asks and deliberately share both
+              // key and label. Relabelling a shared key would change the
+              // screenplay rubric, which V2 must not touch.
+              "Hook & Originality": "Hook & originality",
+              "Concept & Theme": "Concept & Theme", "Stakes, Conflict & Plot": "Stakes & Plot", "Characters & Arcs": "Characters & Character Arcs",
+              "Cinematic Treatment": "Cinematic Treatment", "Structure & Momentum": "Structure & Pacing",
+              "Production Feasibility": "Production Feasibility", "Treatment Clarity": "Presentation & Format" },
       market_l: { audience: "Audience", genreDemand: "Genre and demand", pathBuyers: "Path and buyers", budgetCeiling: "Budget and ceiling", regional: "Regional potential", net: "Net",
                   tPath: "Path and potential partners", tBudget: "Budget and production ceiling", tReach: "Reach potential",
                   tProduction: "Production considerations", tMarketPos: "Market & audience positioning" },
       glance_l: { "Premise & Theme": "Premise & Theme", "Hook": "Hook", "Stakes & Plot": "Stakes & Plot", "Character": "Character", "Dialogue": "Dialogue", "Structure & Pace": "Structure & Pace", "Producibility": "Producibility", "Overall presentation": "Overall presentation",
                  "Narrative Clarity": "Narrative clarity", "Character Basics": "Character (fundamentals)", "Emotional Journey": "Emotional journey",
                  "Story Structure": "Overall story structure", "Screenplay Potential": "Screenplay development potential", "Market Viability": "Market viability",
-                 "Originality": "Originality", "Hook & Originality": "Hook & originality", "Stakes, Conflict & Plot": "Stakes, conflict & plot", "Characters & Arcs": "Characters & arcs",
-                 "Structure & Momentum": "Structure & momentum", "Genre, Tone & Cinematic Potential": "Genre, tone & cinematic potential",
-                 "Treatment Clarity": "Treatment clarity" },
+                 "Originality": "Originality", "Hook & Originality": "Hook & originality",
+                 "Concept & Theme": "Concept & Theme", "Stakes, Conflict & Plot": "Stakes & Plot", "Characters & Arcs": "Characters & Character Arcs",
+                 "Cinematic Treatment": "Cinematic Treatment", "Structure & Momentum": "Structure & Pacing",
+                 "Production Feasibility": "Production Feasibility", "Treatment Clarity": "Presentation & Format" },
       decision: { Recommend: "Strong Enough for Industry Consideration", Consider: "Consider with Development", Pass: "Further Development Required" },
       decisionDesc: {
         Recommend: "Developed enough to warrant industry discussion or the next appropriate stage. This does not mean the project is production-ready.",
@@ -100,18 +108,20 @@
       eval: { "Premise & Theme": "الفكرة والموضوع", "Hook": "عنصر الجذب", "Stakes & Plot": "الرهانات الدرامية والحبكة", "Character": "الشخصيات", "Dialogue": "الحوار", "Structure & Pace": "البناء الدرامي والإيقاع", "Producibility": "قابلية الإنتاج", "Presentation": "العرض والتنسيق",
               "Narrative Clarity": "وضوح الرؤية السردية", "Character Basics": "الشخصيات (الأساسيات)", "Emotional Journey": "الرحلة العاطفية",
               "Story Structure": "البناء العام للقصة", "Screenplay Potential": "قابلية التطوير لسيناريو", "Market Viability": "الجدوى السوقية", "Overall presentation": "العرض العام",
-              "Originality": "الأصالة", "Hook & Originality": "عنصر الجذب والأصالة", "Stakes, Conflict & Plot": "الرهانات والصراع والحبكة", "Characters & Arcs": "الشخصيات وتحولاتها",
-              "Structure & Momentum": "البناء والتقدم الدرامي", "Genre, Tone & Cinematic Potential": "النوع والنبرة والإمكانات السينمائية",
-              "Treatment Clarity": "وضوح المعالجة وتقديمها" },
+              "Originality": "الأصالة", "Hook & Originality": "عنصر الجذب والأصالة",
+              "Concept & Theme": "الفكرة والموضوع", "Stakes, Conflict & Plot": "الرهانات والحبكة", "Characters & Arcs": "الشخصيات وتحولاتها",
+              "Cinematic Treatment": "المعالجة السينمائية", "Structure & Momentum": "البناء والإيقاع",
+              "Production Feasibility": "قابلية الإنتاج", "Treatment Clarity": "العرض والتنسيق" },
       market_l: { audience: "الجمهور المستهدف", genreDemand: "النوع والطلب في السوق", pathBuyers: "مسار المشروع والجهات المشترية", budgetCeiling: "الميزانية وسقف الإيرادات المتوقع", regional: "إمكانات الانتشار الإقليمي", net: "الخلاصة",
                   tPath: "مسار المشروع والجهات المحتملة", tBudget: "الميزانية وسقف الإنتاج", tReach: "إمكانات الانتشار",
                   tProduction: "قابلية الإنتاج", tMarketPos: "الموقع السوقي والجمهور المستهدف" },
       glance_l: { "Premise & Theme": "الفكرة والموضوع", "Hook": "عنصر الجذب", "Stakes & Plot": "الرهانات الدرامية والحبكة", "Character": "الشخصيات", "Dialogue": "الحوار", "Structure & Pace": "البناء الدرامي والإيقاع", "Producibility": "قابلية الإنتاج", "Overall presentation": "العرض العام",
                  "Narrative Clarity": "وضوح الرؤية السردية", "Character Basics": "الشخصيات (الأساسيات)", "Emotional Journey": "الرحلة العاطفية",
                  "Story Structure": "البناء العام للقصة", "Screenplay Potential": "قابلية التطوير لسيناريو", "Market Viability": "الجدوى السوقية",
-                 "Originality": "الأصالة", "Hook & Originality": "عنصر الجذب والأصالة", "Stakes, Conflict & Plot": "الرهانات والصراع والحبكة", "Characters & Arcs": "الشخصيات وتحولاتها",
-                 "Structure & Momentum": "البناء والتقدم الدرامي", "Genre, Tone & Cinematic Potential": "النوع والنبرة والإمكانات السينمائية",
-                 "Treatment Clarity": "وضوح المعالجة" },
+                 "Originality": "الأصالة", "Hook & Originality": "عنصر الجذب والأصالة",
+                 "Concept & Theme": "الفكرة والموضوع", "Stakes, Conflict & Plot": "الرهانات والحبكة", "Characters & Arcs": "الشخصيات وتحولاتها",
+                 "Cinematic Treatment": "المعالجة السينمائية", "Structure & Momentum": "البناء والإيقاع",
+                 "Production Feasibility": "قابلية الإنتاج", "Treatment Clarity": "العرض والتنسيق" },
       // One wording for these three across the whole site — the guide
       // (about-coverage), the terms, and this, the report the writer reads. They
       // used to differ («يستحق الدراسة» here, «معتبر» in the terms), so a writer
@@ -176,13 +186,19 @@
     ]
   };
 
-  // The treatment's nine points, in the order the sample report shows them.
-  // "Premise & Theme" and "Hook" deliberately reuse the script keys — they are
-  // the same question, and sharing the key means sharing the label.
+  // The treatment's NINE points (V2, 2026-11-26), in the order the report
+  // shows them. "Hook" and "Originality" deliberately reuse the script keys —
+  // they are the same question, and sharing the key means sharing the label.
+  // Every other key here is treatment-only, which is what lets V2 relabel the
+  // treatment rubric without touching the screenplay's.
   // The treatment report restructured (2026-10-31) into three parts: Project
   // Overview, Creative Assessment, Development & Industry Outlook.
   //
-  // EIGHT creative points, not nine. Market viability and overall presentation
+  // NINE points under V2. It was eight: "Production Feasibility" came back as
+  // a point of its own, which needs care — "tProduction" in the market block
+  // below asks a neighbouring question. The point is the story's own
+  // production demands as the treatment implies them; the market note is
+  // audience and industry fit. Market viability and overall presentation
   // left the scorecard on purpose: production complexity and commercial fit are
   // not measures of story quality, and rating them alongside premise and
   // character let a difficult independent film score badly for being difficult.
@@ -196,8 +212,8 @@
   // qualitative levels are the only rating, and there is no /10.
   var TREATMENT_SCHEMA = {
     key: "treatment",
-    glance: ["Premise & Theme", "Hook", "Originality", "Stakes, Conflict & Plot", "Characters & Arcs", "Structure & Momentum", "Genre, Tone & Cinematic Potential", "Treatment Clarity"],
-    eval: ["Premise & Theme", "Hook", "Originality", "Stakes, Conflict & Plot", "Characters & Arcs", "Structure & Momentum", "Genre, Tone & Cinematic Potential", "Treatment Clarity"],
+    glance: ["Concept & Theme", "Hook", "Originality", "Stakes, Conflict & Plot", "Characters & Arcs", "Cinematic Treatment", "Structure & Momentum", "Production Feasibility", "Treatment Clarity"],
+    eval: ["Concept & Theme", "Hook", "Originality", "Stakes, Conflict & Plot", "Characters & Arcs", "Cinematic Treatment", "Structure & Momentum", "Production Feasibility", "Treatment Clarity"],
     // "Development priorities" used to open this list. It asked the reader for
     // the same thing as the overall "what needs development" note below it, so a
     // treatment was written twice and its writer read the same advice twice.
@@ -221,10 +237,22 @@
       // with — and originality starts empty rather than holding half a
       // sentence written about something else.
       "Hook": ["Hook & Originality"],
+      // V2 (2026-11-26) renamed three points. The key moved rather than the
+      // label alone, because "Premise & Theme" is the SCRIPT's key and
+      // relabelling it would have changed the screenplay rubric too, and
+      // because a stored key reading "Genre, Tone & …" under a point now
+      // called "Cinematic Treatment" is exactly the drift this map exists to
+      // avoid. Every pre-V2 treatment keeps its words.
+      "Concept & Theme": ["Premise & Theme"],
+      "Cinematic Treatment": ["Genre, Tone & Cinematic Potential"],
       "Stakes, Conflict & Plot": ["Stakes & Plot"],
       "Characters & Arcs": ["Character Basics", "Emotional Journey"],
       "Structure & Momentum": ["Story Structure"],
       "Treatment Clarity": ["Narrative Clarity", "Overall presentation"]
+      // "Production Feasibility" is NEW in V2 and has no legacy source: a
+      // pre-V2 treatment simply has nothing under it, and render() drops a
+      // point carrying neither a score nor text, so no old report grows an
+      // empty section.
     },
     legacyMarket: {
       // "Screenplay Potential" from the nine-point shape lands in the overall
