@@ -129,12 +129,14 @@
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
   .field:last-child{margin-bottom:0}
   label.lbl{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--label);font-weight:600}
-  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:20px;color:var(--ink);
+  input[type=text],input[type=number],input[type=url],input[type=email],input[type=tel],select,textarea{font-family:inherit;font-size:20px;color:var(--ink);
        background:var(--field-bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;
        outline:none;transition:border-color .15s,box-shadow .15s}
   input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(189,61,32,.1)}
   /* let the native resize grip render; color-scheme keeps it visible on dark */
-  html[data-theme="dark"] input[type=number],html[data-theme="dark"] textarea{color-scheme:dark}
+  html[data-theme="dark"] input[type=number],html[data-theme="dark"] input[type=url],
+  html[data-theme="dark"] input[type=email],html[data-theme="dark"] input[type=tel],
+  html[data-theme="dark"] textarea{color-scheme:dark}
   textarea{resize:vertical;min-height:72px;line-height:1.5}
   .hint{font-size:14px;color:var(--muted)}
   /* Reader's optional attachment for the writer (section 04). */
@@ -245,6 +247,11 @@
   .seg--stack button.on .seg__d{color:rgba(255,255,255,.82)}
   /* The reference-link block: three controls that are one thought, so they
      sit tighter than separate fields would. */
+  /* ⚠️ The URL box is input[type=url], which had to be ADDED to the field
+     selector near the top of this sheet. A type missing from that list falls
+     through to the browser's own control — an opaque grey plate on the dark
+     workspace. Exactly the bug input[type="tel"] had on the submission form;
+     email and tel are listed there now too, pre-emptively. */
   #linkField input{display:block;inline-size:100%;box-sizing:border-box;margin-block-end:8px}
   #linkField textarea{min-block-size:68px}
   .hint--err{color:var(--bad);margin-block-start:0}
