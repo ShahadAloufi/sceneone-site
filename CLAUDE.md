@@ -1094,6 +1094,71 @@ the desktop design itself all still hold.
     left in place deliberately rather than deleted.
 
 
+**Recently shipped (2026-12-02) — V2 continued: one job per section:**
+
+- **A reader filling a report found themselves writing the same note in three
+  places.** The cause was that two of the four boxes had NO guidance at all and
+  one asked for three different things. Each now states its single job:
+  - **«الانطباع العام»** — what the project reads as. Nothing else.
+  - **«نقاط قوة المشروع»** — what worked and is worth keeping.
+  - **«ما يحتاج إلى تطوير»** — priorities for the next draft, with an example
+    from the treatment for each: where it appears and what it costs.
+  - **«الخلاصة»** — why THIS verdict, in a sentence or two.
+  ⚠️ **Change one and check it still differs from the other three.** The
+  strings sit together in `UI` in `js/coverage.js` with that warning on them.
+- **STRENGTHS MOVED into «02 التقييم العام للمشروع»** (treatment only), where a
+  writer revising can find what to keep. **Moved, not copied** — the brief
+  forbids a second strengths box, and a copy would be two elements writing one
+  key. Done by relocating the DOM node in `applySchemaShape()`, the same place
+  the cards are reordered, so it keeps its id, `overall.strengths`, its QA note
+  box and the finalize check. A SCRIPT coverage has no such card, so its
+  strengths stays in «ملاحظات عامة» — verified unchanged.
+- **The «التقييم العام» box was removed and brought back the same day, narrowed
+  to «الانطباع العام».** ⚠️ **The stored key is still `assessment`** — it was
+  deliberately never dropped during the removal, which is the only reason no
+  treatment lost its text. `mergeCoverage` still carries it.
+  ⚠️ **Its finalize check must track the box.** While the box was gone the
+  check had to go too: requiring a field nothing can fill makes every treatment
+  permanently unsubmittable, with a disabled button and no explanation.
+- **The three VERDICT options now carry a definition each, stacked.** Three bare
+  labels left «يستحق النظر مع التطوير» and «يحتاج إلى تطوير إضافي»
+  indistinguishable. The test is the NATURE and EXTENT of the work: Consider
+  says the core is NOT rebuilt, Pass names what counts as core (الفرضية /
+  الحبكة المركزية / دوافع الشخصيات / البناء الدرامي).
+  - ⚠️ **ONE WORDING, TWO SURFACES.** The picker reads `decisionDesc` straight
+    out of `js/report-render.js` — the same strings the report prints beside
+    the verdict. **Do not add a second copy**; these verdicts have carried four
+    different wordings across the site before.
+  - `buildSeg` gained an optional `descer`; only the verdict passes one, and
+    the nine scorecard rows render exactly as before. The description lives
+    INSIDE the button because `refresh()` rewrites the button's className.
+  - ⚠️ The Recommend LABEL («قويّ بما يكفي لعرضه على جهات الصناعة») and its new
+    DEFINITION (ready for كتابة السيناريو) point slightly different ways. Both
+    are the owner's copy; one should move.
+- **A REFERENCE LINK beside the file attachment** — `data.resourceLink`
+  {url,title,note}. Often the reference is a video, and a bare URL tells a
+  writer nothing, so the NOTE is the feature.
+  - ⚠️ **`safeUrl()` in `report-render.js` is the security gate, and the only
+    one.** The URL reaches `coverages.data` through the assignee's ordinary
+    autosave, which writes `data` wholesale — **no server-side validator stands
+    between a reader and that string**. The scheme is proved where the href is
+    built, which covers the workspace preview, the hosted report and the PDF at
+    once. Anything not http/https renders as plain text. Tested against
+    `javascript:`, `data:`, mixed case and protocol-relative.
+  - The workspace warning is a courtesy, not the gate.
+  - **ASSIGNEE ONLY** — it rides the coverage row, which RLS locks. A reviewer
+    can attach a FILE (via `/api/review-coverage` `set_attachment`) but not a
+    link; giving them it means extending that endpoint.
+  - **Not in the approval email.** The email names the file but never links it,
+    because signed URLs expire — a plain https link would not, so this one
+    could go in. Server-side change, not done.
+  - ⚠️ **It is NOT treatment-only** — the markup is shared, so a script
+    coverage can carry one too. Additive (nothing renders without a link), but
+    it is a new capability on the screenplay product.
+- **Still not done from the brief:** structured repeatable development notes
+  (§7), assessment scope and version (§2), multi-resource references with type
+  and related criterion (§8), the writer/internal preview modes (§10).
+
 **Recently shipped (2026-12-01) — the treatment rubric, V2:**
 
 - **NINE criteria, from the owner's «Treatment Coverage V2» brief**, replacing the

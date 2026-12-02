@@ -46,9 +46,9 @@
       // Part I of the treatment report. The reader writes their OWN logline so
       // it can be set against the writer's: a gap between the two is itself the
       // finding, and it says what the treatment actually communicated.
-      readerLogline: "Logline (as read)", assessment: "Overall assessment",
+      readerLogline: "Logline (as read)", assessment: "Overall assessment", impression: "General Impression",
       glanceT: "Creative scorecard at a glance",
-      strengths: "Strengths", develop: "To develop", attachment: "Attached for you", verdict: "Verdict", pending: "Pending", notwritten: "Not yet written.",
+      strengths: "Strengths", strengthsT: "Project Strengths", develop: "To develop", resLink: "Reference for you", attachment: "Attached for you", verdict: "Verdict", pending: "Pending", notwritten: "Not yet written.",
       // The logline comes from the WRITER, not the reader, so it needs its own
       // empty state: "not yet written" would wrongly read as the reader owing
       // work. Required on the form since 2026-08, so this is only reachable by
@@ -85,10 +85,19 @@
                  "Cinematic Treatment": "Cinematic Treatment", "Structure & Momentum": "Structure & Pacing",
                  "Production Feasibility": "Production Feasibility", "Treatment Clarity": "Presentation & Format" },
       decision: { Recommend: "Strong Enough for Industry Consideration", Consider: "Consider with Development", Pass: "Further Development Required" },
+      /* ⚠️ ONE WORDING, TWO SURFACES. These are quoted under each option in the
+         READER'S PICKER as well as beside the verdict in the writer's report —
+         js/coverage.js reads them straight out of here. A reader choosing and a
+         writer reading must be told the same thing, or the verdict means two
+         things. Do not add a second copy anywhere.
+         The Consider/Pass line is the one that has to do work: the difference
+         is the NATURE and EXTENT of the development, not the average score, so
+         Consider says the core is NOT rebuilt and Pass names what counts as
+         foundational. (Owner's wording, «Treatment Coverage V2» §9.) */
       decisionDesc: {
-        Recommend: "Developed enough to warrant industry discussion or the next appropriate stage. This does not mean the project is production-ready.",
-        Consider: "Shows meaningful creative potential, with identifiable weaknesses to address through focused development before advancing.",
-        Pass: "Has foundational story questions to resolve before its potential can be reliably assessed."
+        Recommend: "The core elements are clear and coherent. What remains does not stop the project moving to screenplay or the next development stage. It does not mean it is production-ready.",
+        Consider: "A viable dramatic foundation with real potential, needing specific revisions to some elements before it advances \u2014 without rebuilding the core of the project.",
+        Pass: "Core elements \u2014 the premise, the central plot, the characters' motivations or the dramatic structure \u2014 need substantial reconsideration before screenplay stage."
       },
       fmt: {}, drf: {}, genreMap: {}, lenMap: {}, writerMap: {}, months: {}, lvl: {}
     },
@@ -99,9 +108,9 @@
       strong: "قوي", promising: "واعد", developing: "يحتاج إلى تطوير", weak: "ضعيف",
       synopsis: "الملخّص", evaluation: "التقييم", market: "السوق", overall: "ملاحظات عامة",
       coverageT: "تقييم المعالجة", synopsisT: "الملخّص (Treatment Summary)", evaluationT: "التقييم الإبداعي", marketT: "الجاهزية للصناعة", footT: "تقييم المعالجة",
-      readerLogline: "الفكرة المختصرة كما قرأها القارئ", assessment: "التقييم العام للمشروع",
+      readerLogline: "الفكرة المختصرة كما قرأها القارئ", assessment: "التقييم العام للمشروع", impression: "الانطباع العام",
       glanceT: "التقييم الإبداعي باختصار",
-      strengths: "نقاط القوة", develop: "ما يحتاج إلى تطوير", attachment: "مرفق لك", verdict: "الحكم", pending: "بانتظار التقييم", notwritten: "لم يُكتب بعد.",
+      strengths: "نقاط القوة", strengthsT: "نقاط قوة المشروع", develop: "ما يحتاج إلى تطوير", resLink: "مرجع لك", attachment: "مرفق لك", verdict: "الحكم", pending: "بانتظار التقييم", notwritten: "لم يُكتب بعد.",
       nologline: "لم يزوّدنا الكاتب بالفكرة المختصرة.",
       outof: "/ 10", foot: "تقييم النصوص", pagesUnit: "صفحة",
       attachmentFile: "المرفق",
@@ -128,9 +137,9 @@
       // met two names for the same verdict.
       decision: { Recommend: "قويّ بما يكفي لعرضه على جهات الصناعة", Consider: "يستحق النظر مع التطوير", Pass: "يحتاج إلى تطوير إضافي" },
       decisionDesc: {
-        Recommend: "العمل مطوَّر بما يكفي لطرحه على جهات الصناعة أو للانتقال إلى المرحلة التالية المناسبة، وهذا لا يعني أنه جاهز للإنتاج.",
-        Consider: "يُظهر العمل إمكانات إبداعية حقيقية، مع مواضع ضعف محددة يجب معالجتها بتطوير مركّز قبل المضي قدمًا.",
-        Pass: "في العمل أسئلة سردية تأسيسية ينبغي حلّها قبل أن يمكن تقدير إمكاناته بثقة."
+        Recommend: "عناصر المعالجة الأساسية واضحة ومتماسكة، والملاحظات المتبقية لا تعيق انتقال المشروع إلى كتابة السيناريو أو المرحلة التطويرية التالية، وهذا لا يعني أنه جاهز للإنتاج.",
+        Consider: "يمتلك المشروع أساسًا دراميًا واضحًا وإمكانات واعدة، لكنه يحتاج إلى تعديلات محددة في بعض عناصره قبل الانتقال إلى المرحلة التالية، دون الحاجة إلى إعادة بناء جوهر المشروع.",
+        Pass: "تحتاج عناصر أساسية في المشروع، مثل الفرضية أو الحبكة المركزية أو دوافع الشخصيات أو البناء الدرامي، إلى إعادة نظر جوهرية قبل الانتقال إلى كتابة السيناريو."
       },
       fmt: { "Short film": "فيلم قصير", "Feature": "فيلم طويل", "Feature film": "فيلم طويل", "TV Pilot": "حلقة تجريبية", "Web Series": "مسلسل ويب", "Series": "مسلسل", "Other": "أخرى" },
       drf: { "First draft": "المسودة الأولى", "Second draft": "المسودة الثانية", "Revised draft": "المسودة الثانية", "Final draft": "النسخة النهائية" },
@@ -332,7 +341,11 @@
     // Part I is treatment-only, so a script coverage never grows these keys.
     if (sc.overview) {
       c.readerLogline = c.readerLogline || "";
+      // The IMPRESSION. The key outlived a brief removal of its box on
+      // 2026-12-02 precisely so no treatment lost its text; it is asked for
+      // and rendered again, under a narrower name.
       c.assessment = c.assessment || "";
+      c.resourceLink = Object.assign({ url: "", title: "", note: "" }, c.resourceLink || {});
     }
     // Carry a pre-restructure coverage onto the new shape. Only ever fills a
     // blank: whatever the reader has written under a current key wins.
@@ -395,6 +408,32 @@
   // supplied a live link (the writer's report page gets one from /api/report);
   // the workspace preview shows the name without a link, which is the honest
   // representation there — the reader already has the file.
+  /* ⚠️ THE SECURITY GATE for the reader's reference link, and the only one
+     that counts. The URL reaches `coverages.data` through the assignee's
+     ordinary autosave, which writes `data` wholesale — no server-side
+     validator stands between a reader and this string. So a scheme is proved
+     HERE, where the href is built, and the same call protects the workspace
+     preview, the writer's hosted report and the PDF at once.
+     Anything that is not http/https renders as plain text instead of a link,
+     which is why `javascript:` and `data:` cannot become an href. */
+  function safeUrl(u) {
+    u = String(u || "").trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+  /* The reader's reference link: a title, the link itself, and the note that
+     says why it was sent. The NOTE is the point — a bare URL tells a writer
+     nothing — so the block renders whenever there is a usable link, and the
+     title falls back to the section label when the reader left it blank. */
+  function resourceLinkHtml(c, t) {
+    var r = c.resourceLink || {};
+    var href = safeUrl(r.url);
+    if (!href) return "";
+    var title = String(r.title || "").trim() || t.resLink;
+    return '<div class="rep-item"><div class="ih"><span class="t">' + t.resLink + "</span></div>" +
+      '<p class="rep-attach"><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(title) + "</a></p>" +
+      (r.note ? "<p>" + esc(String(r.note)) + "</p>" : "") + "</div>";
+  }
   function attachmentHtml(c, t) {
     var att = c.attachmentLink || c.attachment;
     if (!att || !att.name) return "";
@@ -489,12 +528,21 @@
       evalHtml + "</div>";
     // Part I, treatments only: the reader's own logline and their executive
     // read, both before the scorecard so the conclusions come first.
+    /* STRENGTHS sits HERE on a treatment, with the overall assessment, and is
+       dropped from section 05 below — moved, never shown twice. A writer
+       revising needs what worked where the judgement is, not after the market
+       notes at the end of the report. A script report is unchanged: it has no
+       overview section, so strengths stays in its general notes. */
+    var strengthsHtml = '<div class="rep-item"><div class="ih"><span class="t">' +
+      (sc.overview ? t.strengthsT : t.strengths) + "</span></div><p>" +
+      val(c.overall.strengths, nw) + "</p></div>";
     var overviewHtml = sc.overview
       ? '<div class="rep-sec"><h2><span class="no">02</span>' + t.assessment + "</h2>" +
           '<div class="rep-item"><div class="ih"><span class="t">' + t.readerLogline + "</span></div>" +
             '<p dir="auto">' + val(c.readerLogline, nw) + "</p></div>" +
-          '<div class="rep-item"><div class="ih"><span class="t">' + t.assessment + "</span></div>" +
-            "<p>" + val(c.assessment, nw) + "</p></div></div>"
+          '<div class="rep-item"><div class="ih"><span class="t">' + t.impression + "</span></div>" +
+            "<p>" + val(c.assessment, nw) + "</p></div>" +
+          strengthsHtml + "</div>"
       : "";
     var marketHtml = sc.market.map(function (m) {
       return '<div class="rep-item"><div class="ih"><span class="t">' + t.market_l[m.k] + "</span></div>" +
@@ -536,9 +584,9 @@
       (isT ? "" : evalSecHtml) +
       '<div class="rep-sec"><h2><span class="no">' + (isT ? "04" : "03") + "</span>" + (isT ? t.marketT : t.market) + "</h2>" + marketHtml + "</div>" +
       '<div class="rep-sec"><h2><span class="no">' + (isT ? "05" : "04") + "</span>" + t.overall + "</h2>" +
-        '<div class="rep-item"><div class="ih"><span class="t">' + t.strengths + "</span></div><p>" + val(c.overall.strengths, nw) + "</p></div>" +
+        (isT ? "" : strengthsHtml) +
         '<div class="rep-item"><div class="ih"><span class="t">' + t.develop + "</span></div><p>" + val(c.overall.toDevelop, nw) + "</p></div>" +
-        attachmentHtml(c, t) + "</div>" +
+        attachmentHtml(c, t) + resourceLinkHtml(c, t) + "</div>" +
       '<div class="verdict"><div class="vh">' + t.verdict + "</div>" +
         '<div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px">' +
           '<div class="vd" style="margin:0">' + dec + (decDesc ? ' <span class="ctx">· ' + esc(decDesc) + "</span>" : "") + "</div>" +

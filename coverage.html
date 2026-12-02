@@ -227,6 +227,27 @@
      take --bad. One slate for both themes: the lifted variant a dark theme
      would normally use drops the white label to 4.44:1. */
   .seg button.on.dev{background:var(--dev)}
+  /* THE VERDICT, STACKED. Three bare labels left readers guessing where
+     «يستحق النظر مع التطوير» ended and «يحتاج إلى تطوير إضافي» began, so each
+     option states when to choose it and all three stay visible — calibration
+     needs comparison, not a tooltip on the one you already clicked.
+     Only the verdict gets this; the nine scorecard rows have no descriptions
+     and keep the inline control. */
+  .seg--stack{display:flex;flex-direction:column;inline-size:100%;max-inline-size:620px}
+  .seg--stack button{display:block;inline-size:100%;text-align:start;
+                     border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+  .seg--stack button:last-child{border-bottom:0}
+  .seg--stack .seg__t{display:block;font-weight:600;line-height:1.4}
+  .seg--stack .seg__d{display:block;margin-block-start:4px;font-size:13.5px;
+                      line-height:1.6;color:var(--muted)}
+  /* The selected option paints a solid colour, so its own description has to
+     come with it — var(--muted) on --good or --dev is unreadable. */
+  .seg--stack button.on .seg__d{color:rgba(255,255,255,.82)}
+  /* The reference-link block: three controls that are one thought, so they
+     sit tighter than separate fields would. */
+  #linkField input{display:block;inline-size:100%;box-sizing:border-box;margin-block-end:8px}
+  #linkField textarea{min-block-size:68px}
+  .hint--err{color:var(--bad);margin-block-start:0}
 
   /* ---------- "pulled from submission" panel ---------- */
   /* Orange edge all the way round — replaces a grey border with a heavy 3px orange
@@ -630,11 +651,27 @@
         <p class="hint" data-i18n="readerLoglineHint">In your own words: protagonist, central conflict, goal, stakes. A gap between this and the writer's logline is itself a finding.</p>
         <textarea id="c-rlogline"></textarea>
       </div>
+      <!-- The IMPRESSION. This is the old «التقييم العام للمشروع» box, brought
+           back the same day under one job instead of three: what the project
+           reads as. It reuses the `assessment` key deliberately — the key was
+           never dropped, so a treatment written before this keeps its text.
+           What it must NOT ask for: the strength (the box below), the weakness
+           («ما يحتاج إلى تطوير», section 05) or the readiness (the verdict).
+           That triple ask is what made a reader write the report twice. -->
       <div class="field">
-        <label class="lbl" for="c-assessment" data-i18n="assessment">Overall assessment</label>
-        <p class="hint" data-i18n="assessmentHint">The most significant strength, the most consequential weakness, and how ready this is to move forward.</p>
+        <label class="lbl" for="c-assessment" data-i18n="impression">General impression</label>
+        <p class="hint" data-i18n="impressionHint">What impression does the project leave as a piece of cinema? How clear and coherent is its vision at this stage?</p>
         <textarea id="c-assessment"></textarea>
       </div>
+
+      <!-- The free-text «overall assessment» box was REMOVED 2026-12-02. It
+           asked for the most significant strength, the most consequential
+           weakness and the readiness to move on — and by then all three had
+           their own home: strengths moved into this card right below, «ما
+           يحتاج إلى تطوير» is section 05, and readiness is the verdict. It was
+           a fourth box asking a reader to write what they had already written.
+           `assessment` is still a stored key and still the SECTION's own title;
+           old coverages keep their text, it simply is not shown or asked for. -->
     </div>
 
     <div class="card">
@@ -655,12 +692,19 @@
 
     <div class="card">
       <p class="section-title"><span class="no" id="noOverall">04</span> <span data-i18n="overall">Overall comments</span></p>
-      <div class="field">
+      <!-- ⚠️ On a TREATMENT this whole field is MOVED into #overviewCard by
+           applySchemaShape(). It is not duplicated there — the brief is
+           explicit that there must be no second strengths box — so it keeps
+           its id, its key (overall.strengths) and its note box wherever it
+           sits. A script coverage leaves it here. -->
+      <div class="field" id="strengthsField">
         <label class="lbl" for="c-strengths" data-i18n="strengths">Strengths</label>
+        <p class="hint" id="strengthsHint" hidden></p>
         <textarea id="c-strengths"></textarea>
       </div>
       <div class="field">
         <label class="lbl" for="c-develop" data-i18n="develop">To develop</label>
+        <p class="hint" id="developHint" hidden></p>
         <textarea id="c-develop"></textarea>
       </div>
       <!-- Optional resource the reader attaches for the writer (a screenwriting
@@ -675,6 +719,26 @@
           <span class="attach-name" id="attachName" hidden></span>
           <button type="button" class="btn ghost attach-btn" id="attachRemove" hidden data-i18n="attachRemove">Remove</button>
         </div>
+      </div>
+
+      <!-- A REFERENCE LINK, beside the file. Often the reference is a video,
+           which there is no point uploading — and a bare URL tells the writer
+           nothing, so the title and the note are the feature, not decoration:
+           they say why it was sent and what to watch for.
+           Stored as `data.resourceLink` {url,title,note}; it rides the normal
+           autosave, so ONLY THE ASSIGNEE can set it. A reviewer's attachment
+           route (/api/review-coverage set_attachment) writes the file path
+           only, so applyReadOnly() leaves these inputs disabled for them — see
+           the note there. -->
+      <div class="field" id="linkField">
+        <label class="lbl" for="c-link-title" data-i18n="resLink">Reference link</label>
+        <p class="hint" data-i18n="resLinkHint">Optional. A video, article or reference online. Give it a title and tell the writer why you are sending it and what to focus on.</p>
+        <input id="c-link-title" type="text" data-i18n-ph="resLinkTitlePh" placeholder="Title of the reference">
+        <!-- dir=ltr so a URL never reorders inside an RTL page. -->
+        <input id="c-link-url" type="url" dir="ltr" inputmode="url" spellcheck="false"
+               placeholder="https://" data-i18n-ph="resLinkUrlPh">
+        <p class="hint hint--err" id="linkErr" hidden></p>
+        <textarea id="c-link-note" rows="2" data-i18n-ph="resLinkNotePh" placeholder="Why this reference, and what to focus on."></textarea>
       </div>
     </div>
 
@@ -701,6 +765,7 @@
       </div>
       <div class="field">
         <label class="lbl" for="c-vtext" data-i18n="summary">Summary</label>
+        <p class="hint" id="summaryHint" hidden></p>
         <textarea id="c-vtext"></textarea>
       </div>
     </div>

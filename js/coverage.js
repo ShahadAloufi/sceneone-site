@@ -58,6 +58,16 @@
         host.insertBefore($("glanceCard"), $("overviewCard"));
         host.insertBefore($("evalCard"), $("overviewCard"));
       }
+      /* STRENGTHS belongs to the overall assessment on a treatment, not to the
+         general notes at the end. A writer has to be able to find what worked
+         and is worth keeping while they revise, and under «ملاحظات عامة» it
+         sat below the market section, after everything.
+         MOVED, not copied — the brief forbids a second strengths box, and a
+         copy would be a second element writing the same key. It keeps its id,
+         so `overall.strengths`, fillCovFields(), the note box and the
+         finalize check all still find it exactly where they did. */
+      var sf = $("strengthsField");
+      if (sf && $("overviewCard")) $("overviewCard").appendChild(sf);
     }
   }
   var GENRE_EN = R.GENRE_EN, FORMAT_EN = R.FORMAT_EN, DRAFT_EN = R.DRAFT_EN, LEVEL_EN = R.LEVEL_EN;
@@ -77,9 +87,22 @@
       // Treatment wording for the three sections whose subject changes with the
       // product — picked up by applyUILang when the schema says treatment.
       glanceT: "Creative scorecard at a glance", evaluationT: "Creative assessment", marketT: "Industry readiness",
+      strengthsT: "Project strengths",
+      strengthsHintT: "What works in the treatment? What gives the project its particularity and is worth the writer keeping as they develop it?",
+      /* ---- THE FOUR SECTIONS, EACH WITH ONE JOB (2026-12-02) --------------
+         A reader filling the report found themselves writing the same note in
+         three places. These four lines are the division:
+           impression  — what the project reads as, nothing else
+           evaluation  — the diagnosis per criterion (the guiding questions)
+           to develop  — evidence from the text, and what the next draft owes
+           summary     — why THIS verdict, in a sentence or two
+         Change one and check it still differs from the other three. */
+      impression: "General impression",
+      impressionHint: "What impression does the project leave as a piece of cinema? How clear and coherent is its vision at this stage?",
+      developHintT: "The priorities for the next draft, with an example from the treatment for each: where it happens, and what it costs the project.",
+      summaryHintT: "Why this verdict, in a sentence or two. Don't repeat the development notes.",
       readerLogline: "Logline (as read)", assessment: "Overall assessment",
       readerLoglineHint: "In your own words: protagonist, central conflict, goal, stakes. A gap between this and the writer's logline is itself a finding.",
-      assessmentHint: "The most significant strength, the most consequential weakness, and how ready this is to move forward.",
       strengths: "Strengths", develop: "To develop",
       verdict: "Verdict", suggested: "Suggested · from the scores",
       finalRating: "Final rating / 10", decision: "Decision",
@@ -123,6 +146,11 @@
       attachment: "Attachment for the writer",
       attachmentHint: "Optional. A guide or reference the writer can download with their report.",
       attachAdd: "Add attachment", attachRemove: "Remove",
+      resLink: "Reference link",
+      resLinkHint: "Optional. A video, article or reference online. Give it a title and tell the writer why you are sending it and what to focus on.",
+      resLinkTitlePh: "Title of the reference", resLinkUrlPh: "https://",
+      resLinkNotePh: "Why this reference, and what to focus on.",
+      resLinkBad: "The link must start with http:// or https://",
       attachTooBig: "That file is over 10MB.", attachFailed: "Could not upload that file.",
       ipYes: "Registered", ipNo: "Not registered", dl: "Download script", untitled: "Untitled", dash: "–", pagesUnit: "pages",
       fileLocked: "Locked", fileLockedTip: "Another reader is assigned to this script.",
@@ -186,9 +214,14 @@
       synopsisHint: "ماذا يحدث في القصة وكيف تتطور؟",
       evaluation: "التقييم", market: "السوق", overall: "ملاحظات عامة",
       glanceT: "التقييم الإبداعي باختصار", evaluationT: "التقييم الإبداعي", marketT: "الجاهزية للصناعة",
+      strengthsT: "نقاط قوة المشروع",
+      impression: "الانطباع العام",
+      impressionHint: "ما الانطباع الذي يتركه المشروع بوصفه عملاً سينمائياً؟ وما مدى وضوح رؤيته وتماسكه في مرحلته الحالية؟",
+      developHintT: "أولويات المسودة القادمة، مع مثال من المعالجة لكل ملاحظة: أين تظهر، وما أثرها على المشروع.",
+      summaryHintT: "سبب هذا الحكم في جملة أو جملتين، دون تكرار ملاحظات التطوير.",
+      strengthsHintT: "ما العناصر التي نجحت في المعالجة؟ وما الذي يمنح المشروع خصوصيته ويستحق أن يحافظ عليه الكاتب خلال التطوير؟",
       readerLogline: "الفكرة المختصرة كما قرأتها", assessment: "التقييم العام للمشروع",
       readerLoglineHint: "بأسلوبك: الشخصية الرئيسية، الصراع المركزي، الهدف، وما هو على المحك. الفرق بين ما كتبته هنا وما كتبه الكاتب هو بحد ذاته ملاحظة.",
-      assessmentHint: "أهم نقطة قوة، وأكثر نقاط الضعف أثرًا، ومدى جاهزية العمل للانتقال إلى الخطوة التالية.",
       strengths: "نقاط القوة", develop: "ما يحتاج إلى تطوير",
       verdict: "الحكم", suggested: "مقترح · من الدرجات",
       finalRating: "التقييم النهائي / ١٠", decision: "القرار",
@@ -225,6 +258,11 @@
       approving: "جارٍ الاعتماد…", requesting: "جارٍ الإرسال…", reviewFail: "تعذّر إكمال الإجراء.",
       pl: { title: "عنوان السيناريو", writer: "اسم الكاتب", level: "مستوى الكاتب", email: "البريد الإلكتروني", ref: "الرقم المرجعي", format: "نوع العمل", genre: "التصنيف", length: "عدد الصفحات/المدة", draft: "نسخة السيناريو", ip: "تسجيل الملكية الفكرية", file: "ملف السيناريو", logline: "الملخص المختصر", vision: "رؤية الكاتب" },
       noLogline: "لم يزوّدنا الكاتب بالملخص المختصر.",
+      resLink: "رابط مرجعي",
+      resLinkHint: "اختياري. فيديو أو مقال أو مرجع على الإنترنت. ضع له عنوانًا ووضّح للكاتب لماذا أرسلته وما الذي يركّز عليه.",
+      resLinkTitlePh: "عنوان المرجع", resLinkUrlPh: "https://",
+      resLinkNotePh: "لماذا هذا المرجع، وما الذي يركّز عليه.",
+      resLinkBad: "يجب أن يبدأ الرابط بـ http:// أو https://",
       attachment: "مرفق للكاتب",
       attachmentHint: "اختياري. دليل أو مرجع يمكن للكاتب تحميله مع تقريره.",
       attachAdd: "إضافة مرفق", attachRemove: "إزالة",
@@ -344,7 +382,8 @@
     var c = state.coverage;
     if (!allScoresSet()) return false;
     if (!filled(c.synopsis)) return false;
-    // Part I, treatments only.
+    // Part I, treatments only. `assessment` is the IMPRESSION box again (it
+    // was briefly removed the same day), so it is required once more.
     if (SCHEMA.overview && (!filled(c.readerLogline) || !filled(c.assessment))) return false;
     for (var i = 0; i < EVAL.length; i++) { if (!filled(c.eval[EVAL[i]].text)) return false; }
     if (!filled(c.overall.strengths)) return false;
@@ -380,7 +419,7 @@
       coverage: {
         reader: "Scene One Reader", date: today(), glance: {},
         synopsis: "", eval: ev, market: mk, overall: { strengths: "", toDevelop: "" }, score10: "",
-        readerLogline: "", assessment: "",
+        readerLogline: "", assessment: "", resourceLink: { url: "", title: "", note: "" },
         verdict: { decision: "", context: "", text: "" }
       }
     };
@@ -677,8 +716,22 @@
   }
 
   /* ---------- coverage inputs ---------- */
-  function buildSeg(container, opts, getVal, setVal, classer, labeler) {
-    container.innerHTML = opts.map(function (o) { return '<button data-v="' + o + '">' + (labeler ? labeler(o) : o) + "</button>"; }).join("");
+  /* `descer` is optional and only the VERDICT passes one. With it, each option
+     carries the line that says when to choose it and the control stacks, so a
+     reader can compare all three before picking rather than guessing from
+     three bare labels. The nine scorecard rows pass nothing and render exactly
+     as they did.
+     The description lives INSIDE the button: refresh() rewrites the button's
+     className wholesale, which would strip a class off a sibling node. */
+  function buildSeg(container, opts, getVal, setVal, classer, labeler, descer) {
+    var withDesc = false;
+    container.innerHTML = opts.map(function (o) {
+      var d = descer ? (descer(o) || "") : "";
+      if (d) withDesc = true;
+      return '<button data-v="' + o + '"><span class="seg__t">' + (labeler ? labeler(o) : o) + "</span>" +
+        (d ? '<span class="seg__d">' + esc(d) + "</span>" : "") + "</button>";
+    }).join("");
+    container.classList.toggle("seg--stack", withDesc);
     function refresh() {
       Array.prototype.forEach.call(container.children, function (b) {
         var on = b.dataset.v === getVal();
@@ -760,7 +813,13 @@
       buildSeg(seg, REC_OPTS,
         function () { return state.coverage.verdict.decision; },
         function (v) { state.coverage.verdict.decision = v; },
-        recClass, recLabel);
+        recClass, recLabel,
+        // Straight from report-render's decisionDesc, so the reader picking and
+        // the writer reading are shown the same sentence.
+        function (o) {
+          var d = R.T[UILANG] && R.T[UILANG].decisionDesc;
+          return d ? d[o] : "";
+        });
     });
     // evaluation
     var ei = $("evalInputs"); ei.innerHTML = "";
@@ -841,8 +900,8 @@
   // point's name — `reviewComments` is one flat map.
   var STATIC_NOTE_HOSTS = [
     { id: "c-rlogline", key: "section:readerLogline" },
-    { id: "c-assessment", key: "section:assessment" },
     { id: "c-synopsis", key: "section:synopsis" },
+    { id: "c-assessment", key: "section:assessment" },
     { id: "c-strengths", key: "section:strengths" },
     { id: "c-develop", key: "section:toDevelop" },
     { id: "c-vtext", key: "section:verdict" }
@@ -970,8 +1029,22 @@
     "c-reader": ["reader"], "c-date": ["date"], "c-synopsis": ["synopsis"],
     "c-rlogline": ["readerLogline"], "c-assessment": ["assessment"],
     "c-strengths": ["overall", "strengths"], "c-develop": ["overall", "toDevelop"],
-    "c-vctx": ["verdict", "context"], "c-vtext": ["verdict", "text"]
+    "c-vctx": ["verdict", "context"], "c-vtext": ["verdict", "text"],
+    "c-link-title": ["resourceLink", "title"], "c-link-url": ["resourceLink", "url"],
+    "c-link-note": ["resourceLink", "note"]
   };
+  /* The URL is rendered into the writer's report, so a scheme other than
+     http/https is refused. report-render.js refuses it AGAIN at render time —
+     this message is the courtesy, that is the gate. A reader who types one is
+     warned rather than silently losing the link. */
+  function checkLinkUrl() {
+    var el = $("c-link-url"), err = $("linkErr");
+    if (!el || !err) return;
+    var v = (el.value || "").trim();
+    var bad = v !== "" && !/^https?:\/\//i.test(v);
+    err.textContent = bad ? (UI[UILANG].resLinkBad || "") : "";
+    err.hidden = !bad;
+  }
   function fillCovFields() {
     Object.keys(covMap).forEach(function (id) {
       var p = covMap[id]; var v = p.length === 1 ? state.coverage[p[0]] : state.coverage[p[0]][p[1]];
@@ -981,6 +1054,7 @@
     $("c-score10").value = (state.coverage.score10 != null ? state.coverage.score10 : "");
     bindAttachment();
     renderAttachment();
+    checkLinkUrl();
     updateRating();
     autoGrowSoon();
     refreshFinalizeState();
@@ -988,6 +1062,7 @@
   Object.keys(covMap).forEach(function (id) {
     $(id).addEventListener("input", function () {
       var p = covMap[id]; if (p.length === 1) state.coverage[p[0]] = $(id).value; else state.coverage[p[0]][p[1]] = $(id).value;
+      if (id === "c-link-url") checkLinkUrl();
       scheduleSave();
     });
   });
@@ -1048,9 +1123,18 @@
     // product. Done after the generic pass, which has just written the script
     // wording over them.
     if (SCHEMA.key === "treatment") {
-      [["glance", "glanceT"], ["evaluation", "evaluationT"], ["market", "marketT"]].forEach(function (x) {
+      [["glance", "glanceT"], ["evaluation", "evaluationT"], ["market", "marketT"],
+       ["strengths", "strengthsT"]].forEach(function (x) {
         var el = document.querySelector('[data-i18n="' + x[0] + '"]');
         if (el && u[x[1]]) el.textContent = u[x[1]];
+      });
+      // The hint only exists on a treatment, where this box has moved and its
+      // job needs saying. It is markup with no data-i18n, so the generic pass
+      // never touches it.
+      [["strengthsHint", "strengthsHintT"], ["developHint", "developHintT"],
+       ["summaryHint", "summaryHintT"]].forEach(function (x) {
+        var el = $(x[0]);
+        if (el) { el.textContent = u[x[1]] || ""; el.hidden = !u[x[1]]; }
       });
     }
     document.querySelectorAll("#uiLang button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === lang); });
