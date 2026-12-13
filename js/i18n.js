@@ -129,7 +129,6 @@
       hasanTag1: "تطوير المشاريع", hasanTag2: "الاستراتيجية والإنتاج",
       hishamTag1: "غرف الكتابة", hishamTag2: "تطوير النصوص",
       haifaTag1: "الدراما النفسية والاجتماعية", haifaTag2: "الشخصيات",
-      fajrTag1: "بناء القصة", fajrTag2: "اللغة البصرية",
 
       rdAxesEyebrow: "ما الذي تحصل عليه", rdAxesH: "تقرير مفصّل وفق تسعة محاور تقييمية",
 
@@ -564,8 +563,6 @@
       haifaBio: "كاتبة سيناريو متخصصة في الدراما النفسية والاجتماعية. تضم أعمالها مشاريع حائزة على جوائز وعُرضت في مهرجانات ومنصات دولية، مع خبرة في تطوير أفلام ومسلسلات ترتكز على الشخصيات والعمق الإنساني.",
       widName: "ود القبلان", widRole: "قائدة فريق القراءة",
       widBio: "كاتبة سيناريو، منتجة تطوير، وقائدة عمل (showrunner) تهتم بالمحتوى المرئي ومدى تأثيره عاطفيًا على الجمهور. تقرأ ود النصوص بعينٍ تبحث عما ينجح في القصة، وما يمكن تطويره، وأين تكمن قوتها سرديًا، إيمانًا منها بدور القصة الجيدة في إثراء السينما السعودية.",
-      fajrName: "فجر الفرحان", fajrRole: "قارئة نصوص",
-      fajrBio: "متخصصة في السينما والفنون الأدائية، بخبرة في كتابة السيناريو والإنتاج الإبداعي والسرد البصري. تركّز في قراءاتها على بناء القصة، واللغة البصرية، والأثر العاطفي للنص.",
       hasanName: "حسن زروق", hasanRole: "قائد التطوير الإبداعي",
       hasanBio: "مخرج سينمائي بخبرة تتجاوز 15 عامًا في السينما والتلفزيون، حاصل على ماجستير في الكتابة والإنتاج السينمائي الدوليين من ميلانو. يعمل على تحويل الأفكار إلى مشاريع مؤثرة موجهة للجمهور، بخبرة تمتد عبر أفريقيا والشرق الأوسط وأوروبا.",
       hishamName: "هشام إبراهيم", hishamRole: "قارئ نصوص ومنتج تطوير",
@@ -862,7 +859,6 @@
       hasanTag1: "Project development", hasanTag2: "Strategy & production",
       hishamTag1: "Writers' rooms", hishamTag2: "Script development",
       haifaTag1: "Psychological & social drama", haifaTag2: "Character",
-      fajrTag1: "Story construction", fajrTag2: "Visual language",
 
       rdAxesEyebrow: "What You Receive", rdAxesH: "A Comprehensive Report Across Nine Evaluation Criteria",
 
@@ -1289,8 +1285,6 @@
       haifaBio: "Screenwriter specializing in psychological and social narratives. Her work has been featured in festivals and international platforms, with experience in developing both films and series. Her approach focuses on character depth and human-driven storytelling.",
       widName: "Wid AlQublan", widRole: "Lead Script Reader",
       widBio: "Screenwriter, development producer and showrunner, drawn to visual storytelling and how deeply it lands with an audience. Wad reads for what is working in a story, what can be developed, and where its narrative strength lies, out of a belief in what a good story does for Saudi cinema.",
-      fajrName: "Fajr Alfarhan", fajrRole: "Script Reader",
-      fajrBio: "Specialized in film and performing arts, with experience in screenwriting, creative production, and visual storytelling. Her analysis focuses on story structure, visual language, and the emotional impact of the script.",
       hasanName: "Hasan Zarroug", hasanRole: "Creative Development Lead",
       hasanBio: "Film director with over 15 years in film and television, holding a master's in international screenwriting and film production from Milan. He turns ideas into affecting, audience-facing projects, drawing on experience across Africa, the Middle East and Europe.",
       hishamName: "Hisham Ibrahim", hishamRole: "Script Reader & Development Producer",
