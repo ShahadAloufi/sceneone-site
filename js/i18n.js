@@ -129,6 +129,7 @@
       hasanTag1: "تطوير المشاريع", hasanTag2: "الاستراتيجية والإنتاج",
       hishamTag1: "غرف الكتابة", hishamTag2: "تطوير النصوص",
       haifaTag1: "الدراما النفسية والاجتماعية", haifaTag2: "الشخصيات",
+      hayaTag1: "البناء الدرامي", hayaTag2: "تطوير المشاريع",
 
       rdAxesEyebrow: "ما الذي تحصل عليه", rdAxesH: "تقرير مفصّل وفق تسعة محاور تقييمية",
 
@@ -560,6 +561,8 @@
       auAboutP3: "نحن نعمل كحلقة وصل بين النصوص الواعدة والفرص الحقيقية في صناعة السينما، عبر قراءة دقيقة، تحليل عملي، ورؤية تساعد المشاريع على الانتقال من المسودة إلى الجاهزية",
       auTeamTitle: "فريق القرّاء",
       haifaName: "هيفاء السيد", haifaRole: "قارئة نصوص ومستشارة تطوير",
+      hayaName: "هيا الوريكي", hayaRole: "قارئة نصوص ومطوّرة مشاريع",
+      hayaBio: "كاتبة سيناريو ومطوّرة مشاريع بدأت مسيرتها عام 2021. تقرأ النصوص وتحلّل البناء الدرامي وعمق الشخصيات وتصاعد الصراع عبر مختلف الأنواع السينمائية، لتقدّم ملاحظات عملية تحترم رؤية الكاتب وتخدم القصة. أدارت غرف كتابة، وقادت تطوير أعمال إبداعية متعددة، وقدّمت قراءات تحليلية واستشارات تطويرية للكُتّاب، إلى جانب مشاركاتها مع مسك، وسرد، ونيوم، ونتفلكس.",
       haifaBio: "كاتبة سيناريو متخصصة في الدراما النفسية والاجتماعية. تضم أعمالها مشاريع حائزة على جوائز وعُرضت في مهرجانات ومنصات دولية، مع خبرة في تطوير أفلام ومسلسلات ترتكز على الشخصيات والعمق الإنساني.",
       widName: "ود القبلان", widRole: "قائدة فريق القراءة",
       widBio: "كاتبة سيناريو، منتجة تطوير، وقائدة عمل (showrunner) تهتم بالمحتوى المرئي ومدى تأثيره عاطفيًا على الجمهور. تقرأ ود النصوص بعينٍ تبحث عما ينجح في القصة، وما يمكن تطويره، وأين تكمن قوتها سرديًا، إيمانًا منها بدور القصة الجيدة في إثراء السينما السعودية.",
@@ -859,6 +862,7 @@
       hasanTag1: "Project development", hasanTag2: "Strategy & production",
       hishamTag1: "Writers' rooms", hishamTag2: "Script development",
       haifaTag1: "Psychological & social drama", haifaTag2: "Character",
+      hayaTag1: "Dramatic structure", hayaTag2: "Project development",
 
       rdAxesEyebrow: "What You Receive", rdAxesH: "A Comprehensive Report Across Nine Evaluation Criteria",
 
@@ -1282,6 +1286,8 @@
       auAboutP3: "We work as the link between promising scripts and real opportunities in the film industry, through close reading, practical analysis, and a perspective that helps a project move from draft to ready.",
       auTeamTitle: "Readers Profile",
       haifaName: "Haifa Alsaeed", haifaRole: "Script Reader & Development Consultant",
+      hayaName: "Haya Alwariki", hayaRole: "Script Reader & Project Developer",
+      hayaBio: "A screenwriter and project developer who began her career in 2021. She reads scripts and analyses dramatic structure, the depth of characters and the escalation of conflict across genres, giving practical notes that respect the writer's vision and serve the story. She has run writers' rooms, led the development of several creative works, and given analytical reads and development consultancy to writers, alongside collaborations with Misk, Sard, NEOM and Netflix.",
       haifaBio: "Screenwriter specializing in psychological and social narratives. Her work has been featured in festivals and international platforms, with experience in developing both films and series. Her approach focuses on character depth and human-driven storytelling.",
       widName: "Wid AlQublan", widRole: "Lead Script Reader",
       widBio: "Screenwriter, development producer and showrunner, drawn to visual storytelling and how deeply it lands with an audience. Wad reads for what is working in a story, what can be developed, and where its narrative strength lies, out of a belief in what a good story does for Saudi cinema.",

@@ -491,9 +491,10 @@
 @media (min-width: 600px)  { .lx-team__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 860px)  { .lx-team__grid { grid-template-columns: repeat(3, 1fr); } }
 /* FOUR, not five — the column count is the reader count, so it has to move
-   when someone joins or leaves. Left at 5 after فجر الفرحان came off the team
-   (2026-12-13) it would hold an empty cell open at the end of the row. */
-@media (min-width: 1100px) { .lx-team__grid { grid-template-columns: repeat(4, 1fr); } }
+   when someone joins or leaves. It went 5 -> 4 when فجر الفرحان left
+   (2026-12-13) and back to 5 when هيا الوريكي joined (2026-12-18). Wrong,
+   it holds an empty cell open or wraps the last reader onto a row alone. */
+@media (min-width: 1100px) { .lx-team__grid { grid-template-columns: repeat(5, 1fr); } }
 .lx-team__photo {
   aspect-ratio: 292 / 300;
   inline-size: 100%;

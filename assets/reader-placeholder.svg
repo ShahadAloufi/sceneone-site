@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-hidden="true">
+  <title>Placeholder portrait</title>
+  <desc>Stands in where a reader has no photograph yet. Same 600x800 as the
+  real portraits, so it drops into the same box under object-fit cover with no
+  layout change.
+
+  Drawn as PATHS, deliberately: an SVG inside an img element is an isolated
+  document that cannot load the page's webfont, so a monogram set in text would
+  fall back to whatever the OS happens to have and render differently on every
+  machine. A silhouette also reads honestly as "photo pending" rather than as a
+  design choice.
+
+  WARNING: this file is XML, so a double hyphen is illegal inside a comment.
+  Writing the CSS token names here with their leading hyphens made the whole
+  file fail to parse and the image render as nothing at all. The greys below
+  are the lx-cream / lx-line / lx-muted-2 tokens, named without them.</desc>
+  <rect width="600" height="800" fill="#ededea"/>
+  <circle cx="300" cy="312" r="92" fill="#c6c1b9"/>
+  <path d="M300 436c-83 0-150 56-150 125v34h300v-34c0-69-67-125-150-125z" fill="#c6c1b9"/>
+</svg>
