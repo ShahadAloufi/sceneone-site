@@ -256,29 +256,70 @@ function esc(s) {
 async function notify(d) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
-  const row = (k, v) => v
-    ? '<tr><td style="padding:6px 0;color:#6f665e;width:150px">' + esc(k) +
-      '</td><td style="padding:6px 0;color:#15110f">' + esc(v) + "</td></tr>"
-    : "";
-  const inner = brandHeader(24) +
-    '<h1 style="margin:0 0 4px;font-size:19px;color:#15110f">تسجيل جديد في الكفاءات الإنتاجية</h1>' +
-    '<p style="margin:0 0 18px;font-size:14px;color:#6f665e">المشروع: ' + esc(d.project.title_ar) + "</p>" +
-    '<table style="width:100%;border-collapse:collapse;font-size:14px">' +
-      row("الاسم", d.fullName) + row("المدينة", d.city) + row("الجوال", d.phone) +
-      row("البريد", d.email) + row("المجالات", d.departmentNames.join("، ")) +
-      row("الخبرة", EXP_AR[d.experience]) + row("التوفر", AVL_AR[d.availability]) +
-      row("أعمال سابقة", d.portfolio) +
-      row("مشاريع مستقبلية", d.futureConsent ? "موافق" : "غير موافق") +
-    "</table>" +
-    (d.intro ? '<p style="margin:16px 0 0;font-size:14px;line-height:1.7;color:#15110f;white-space:pre-wrap">' +
-      esc(d.intro) + "</p>" : "") +
-    '<p style="margin:22px 0 0"><a href="' + SITE_URL + '/admin" style="background:#15110f;color:#fff;' +
-      'padding:11px 20px;border-radius:8px;text-decoration:none;font-size:14px">فتح لوحة التحكم</a></p>';
+
+  /* The card is built the way lib/submission-emails.js builds every other
+     Scene One email, and the structure is not cosmetic:
+       - a 600px TABLE inside a centring table, not divs. Outlook renders
+         through Word, which ignores max-width and most of flex/grid;
+       - Arial/Helvetica, not the brand webfont. A webfont does not load in
+         most clients, and naming one only changes WHICH fallback appears;
+       - the button is a TABLE CELL carrying the background with the padding
+         on the anchor inside it. Outlook drops padding on a bare <a>, which
+         collapses the button to blue underlined text;
+       - dir="rtl" on the data table, so Arabic keys and Latin values (a URL,
+         a phone) sit on the right sides of each other.
+     An earlier version of this function used none of that and would have
+     arrived as unstyled text on the cream ground. */
+  const keyCell = "padding:9px 12px;border-bottom:1px solid #ece7df;font-size:13px;color:#8a8178;font-weight:700;white-space:nowrap;vertical-align:top;";
+  const valCell = "padding:9px 12px;border-bottom:1px solid #ece7df;font-size:13.5px;color:#4a453f;line-height:1.7;";
+
+  const rows = [
+    ["الاسم", d.fullName],
+    ["المدينة", d.city],
+    ["الجوال", d.phone],
+    ["البريد", d.email],
+    ["المجالات", d.departmentNames.join("، ")],
+    ["الخبرة", EXP_AR[d.experience]],
+    ["التوفر", AVL_AR[d.availability]],
+    ["أعمال سابقة", d.portfolio],
+    ["نبذة", d.intro],
+    ["مشاريع مستقبلية", d.futureConsent ? "موافق" : "غير موافق"],
+  ];
+  const body = rows.map(function (r) {
+    const v = (r[1] == null || r[1] === "") ? "–" : r[1];
+    return '<tr><td style="' + keyCell + '">' + esc(r[0]) + "</td>" +
+           '<td style="' + valCell + '">' + esc(v) + "</td></tr>";
+  }).join("");
+
+  const inner =
+    '<div style="background:#f5f1e9;padding:34px 14px;font-family:Arial,Helvetica,sans-serif;">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f1e9;"><tr><td align="center">' +
+        '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:20px;">' +
+          '<tr><td style="padding:40px 36px;">' +
+            brandHeader(26) +
+            '<h1 style="margin:0 0 6px;font-size:22px;line-height:1.3;color:#15110f;font-weight:700;text-align:center;">تسجيل جديد في الكفاءات الإنتاجية</h1>' +
+            '<p style="margin:0 0 26px;text-align:center;color:#8a8178;font-size:13px;">' +
+              'المشروع: <strong style="color:#15110f;">' + esc(d.project.title_ar) + "</strong></p>" +
+            '<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">' +
+              body +
+            "</table>" +
+            '<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:28px auto 0;"><tr>' +
+              '<td style="border-radius:12px;background:#111111;">' +
+                '<a href="' + esc(SITE_URL) + '/admin" style="display:inline-block;padding:14px 34px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;border-radius:12px;">فتح لوحة التحكم</a>' +
+              "</td></tr></table>" +
+          "</td></tr>" +
+        "</table>" +
+      "</td></tr></table>" +
+    "</div>";
+
   await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: NOTIFY_FROM, to: [NOTIFY_TO],
+      from: NOTIFY_FROM,
+      to: [NOTIFY_TO],
+      // The applicant's address, so Reply goes to them rather than to no-reply.
+      reply_to: d.email || undefined,
       subject: "تسجيل جديد · " + d.project.title_ar + " · " + d.fullName,
       html: emailDocument(inner),
     }),
