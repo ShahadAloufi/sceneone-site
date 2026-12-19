@@ -147,6 +147,24 @@
       qaSub: "التغطيات المُرسلة من القرّاء بانتظار الاعتماد قبل تسليمها للكاتب",
       qaListTitle: "بانتظار الاعتماد", qaEmpty: "لا توجد تغطيات بانتظار المراجعة.",
       navAll: "جميع النصوص", allTitle: "جميع النصوص", allSub: "أرشيف كامل بكل تفاصيل النصوص المُستلمة",
+      navTalent: "الكفاءات الإنتاجية", talentTitle: "الكفاءات الإنتاجية",
+      talentSub: "تسجيلات المهتمين بالمشاركة في مشاريع سين ون",
+      talListTitle: "المتقدّمون", talEmpty: "لا توجد تسجيلات بعد.",
+      talExport: "تصدير CSV", talReset: "مسح", talSearchPh: "ابحث بالاسم أو الجوال أو البريد",
+      talThName: "الاسم", talThCity: "المدينة", talThDepts: "المجالات", talThExp: "الخبرة",
+      talThProject: "المشروع", talThStatus: "الحالة", talThOwner: "المسؤول", talThContact: "تواصل",
+      talAllProjects: "كل المشاريع", talAllDepts: "كل المجالات", talAllCities: "كل المدن",
+      talAllExp: "كل المستويات", talAllStatus: "كل الحالات", talUnassigned: "غير مُسند",
+      talOpen: "مفتوح", talClosed: "مغلق", talCopyLink: "نسخ الرابط", talCopied: "تم النسخ",
+      talClose: "إغلاق التسجيل", talReopen: "إعادة الفتح",
+      talNote: "ملاحظة داخلية", talNoteSaved: "حُفظت", talSaving: "جارٍ الحفظ…",
+      talPortfolio: "أعمال سابقة", talIntro: "نبذة", talApplied: "تاريخ التسجيل",
+      talFuture: "مشاريع مستقبلية", talYes: "موافق", talNo: "غير موافق",
+      talWhats: "واتساب", talMail: "بريد", talNoneSel: "لا تسجيلات مطابقة للتصفية.",
+      talNewProject: "مشروع جديد", talCreate: "إنشاء", talNewTitlePh: "اسم المشروع",
+      talNewSlugPh: "laysa-haraj", talNewHint: "يصبح الرابط العام: /talent?p=<المعرّف>",
+      talNeedTitle: "اسم المشروع مطلوب.", talBadSlug: "المعرّف: حروف إنجليزية صغيرة وأرقام وشرطات فقط.",
+      talSlugTaken: "هذا المعرّف مستخدم بالفعل.",
       allListTitle: "جميع النصوص",
       kanUnassigned: "بانتظار الإسناد", kanReview: "قيد التقييم", kanApproval: "بانتظار الاعتماد",
       kanEmptyReview: "لا توجد تغطيات قيد الكتابة حاليًا.",
@@ -241,6 +259,24 @@
       qaSub: "Coverages submitted by readers, awaiting approval before they reach the writer",
       qaListTitle: "Awaiting approval", qaEmpty: "No coverages are awaiting review.",
       navAll: "All submissions", allTitle: "All submissions", allSub: "Full archive of every script received, with all details",
+      navTalent: "Production Talent", talentTitle: "Production Talent",
+      talentSub: "People who registered interest in working on a Scene One project",
+      talListTitle: "Applicants", talEmpty: "No registrations yet.",
+      talExport: "Export CSV", talReset: "Clear", talSearchPh: "Search by name, phone or email",
+      talThName: "Name", talThCity: "City", talThDepts: "Departments", talThExp: "Experience",
+      talThProject: "Project", talThStatus: "Status", talThOwner: "Owner", talThContact: "Contact",
+      talAllProjects: "All projects", talAllDepts: "All departments", talAllCities: "All cities",
+      talAllExp: "All levels", talAllStatus: "All statuses", talUnassigned: "Unassigned",
+      talOpen: "Open", talClosed: "Closed", talCopyLink: "Copy link", talCopied: "Copied",
+      talClose: "Close registration", talReopen: "Reopen",
+      talNote: "Internal note", talNoteSaved: "Saved", talSaving: "Saving…",
+      talPortfolio: "Previous work", talIntro: "About", talApplied: "Registered",
+      talFuture: "Future projects", talYes: "Yes", talNo: "No",
+      talWhats: "WhatsApp", talMail: "Email", talNoneSel: "No registrations match these filters.",
+      talNewProject: "New project", talCreate: "Create", talNewTitlePh: "Project name",
+      talNewSlugPh: "laysa-haraj", talNewHint: "The public link becomes /talent?p=<slug>",
+      talNeedTitle: "A project name is required.", talBadSlug: "Slug: lowercase letters, numbers and hyphens only.",
+      talSlugTaken: "That slug is already in use.",
       allListTitle: "All submissions",
       kanUnassigned: "Awaiting assignment", kanReview: "In review", kanApproval: "Awaiting approval",
       kanEmptyReview: "No coverage is being written right now.",
@@ -457,6 +493,10 @@
     // kanban main board; readers keep the detailed table + their "Delivered by me".
     $("allTabBtn").hidden = !isStaff(me.role);
     $("deliveriesTabBtn").hidden = !isStaff(me.role);
+    // Applicants carry phone numbers and are STAFF-ONLY. A reader passes
+    // is_admin but not is_staff, and every talent_* policy is is_staff(), so
+    // this button is a convenience over a gate the database already holds.
+    $("talentTabBtn").hidden = !isStaff(me.role);
     $("deliveredTabBtn").hidden = !isReader(me.role);
     // Quality review: lead readers AND staff. For a lead this is the ONLY window
     // onto anyone else's script, and it closes the moment a coverage leaves
@@ -680,7 +720,9 @@
       $("tab-delivered").hidden = name !== "delivered";
       $("tab-deliveries").hidden = name !== "deliveries";
       $("tab-admins").hidden = name !== "admins";
+      $("tab-talent").hidden = name !== "talent";
       if (name === "admins") loadAdmins();
+      if (name === "talent") loadTalent();
       if (name === "all") loadAll();
       if (name === "qa") loadQa();
       if (name === "delivered") loadDelivered();
@@ -2094,4 +2136,380 @@
   // ---------- START ----------
   applyLang(ULANG);
   boot();
+
+  /* ======================= PRODUCTION TALENT =============================
+     Reads and writes go STRAIGHT to Supabase under RLS, with no endpoint —
+     the same way the kanban writes co_reader_id. Every talent_* policy is
+     is_staff(), so this code cannot see or change anything the signed-in
+     person is not entitled to, whatever the browser is told to do.
+     The one thing that does NOT come through here is the public submission:
+     that is /api/talent-apply on the service role, because an applicant has
+     no session at all.
+     ===================================================================== */
+
+  var TAL_STATUS = ["new","under_review","contacted","meeting_scheduled",
+                    "potential","confirmed","not_selected"];
+  var TAL_STATUS_T = {
+    ar: { new:"جديد", under_review:"قيد المراجعة", contacted:"تم التواصل",
+          meeting_scheduled:"اجتماع مُحدَّد", potential:"متعاون محتمل",
+          confirmed:"مؤكَّد", not_selected:"غير مختار" },
+    en: { new:"New", under_review:"Under review", contacted:"Contacted",
+          meeting_scheduled:"Meeting scheduled", potential:"Potential collaborator",
+          confirmed:"Confirmed", not_selected:"Not selected" }
+  };
+  var TAL_EXP_T = {
+    ar: { professional:"خبرة مهنية", independent:"تجارب مستقلة", beginner:"مبتدئ" },
+    en: { professional:"Professional", independent:"Independent work", beginner:"Beginner" }
+  };
+  var TAL_AVAIL_T = {
+    ar: { soon:"متاح قريبًا", depends:"حسب الموعد", later:"لاحقًا" },
+    en: { soon:"Available soon", depends:"Depends on dates", later:"Later" }
+  };
+
+  var talRows = [];      // one row per APPLICATION, profile joined on
+  var talProjects = [];
+  var talDepts = [];
+
+  function talT(map) { return map[ULANG] || map.ar; }
+
+  async function loadTalent() {
+    var r = await Promise.all([
+      sb.from("talent_projects").select("*").order("created_at", { ascending: false }),
+      sb.from("talent_departments").select("*").order("sort", { ascending: true }),
+      sb.from("talent_applications")
+        .select("*, talent_profiles(*), talent_application_departments(department_id)")
+        .order("created_at", { ascending: false })
+    ]);
+    if (r[0].error || r[1].error || r[2].error) {
+      console.error("[talent] load failed:", r[0].error || r[1].error || r[2].error);
+      return;
+    }
+    talProjects = r[0].data || [];
+    talDepts = r[1].data || [];
+    talRows = (r[2].data || []).map(function (a) {
+      return {
+        id: a.id, project_id: a.project_id, status: a.status,
+        availability: a.availability, note: a.note || "",
+        assigned_to: a.assigned_to, created_at: a.created_at,
+        p: a.talent_profiles || {},
+        depts: (a.talent_application_departments || []).map(function (d) { return d.department_id; })
+      };
+    });
+    renderTalProjects();
+    buildTalFilters();
+    renderTalent();
+  }
+
+  /* ---- projects: the public link, and the switch that closes it ---------- */
+  function renderTalProjects() {
+    var host = $("talProjects"); if (!host) return;
+    host.innerHTML = talProjects.map(function (p) {
+      var url = location.origin + "/talent?p=" + encodeURIComponent(p.slug);
+      var n = talRows.filter(function (r) { return r.project_id === p.id; }).length;
+      return '<div class="tal-proj" data-id="' + esc(p.id) + '">' +
+        '<div class="tal-proj__main">' +
+          '<span class="tal-proj__name">' + esc(p.title_ar) + "</span>" +
+          '<span class="tal-proj__state ' + (p.is_open ? "is-open" : "") + '">' +
+            (p.is_open ? t("talOpen") : t("talClosed")) + "</span>" +
+          '<span class="tal-proj__n">' + n + "</span>" +
+        "</div>" +
+        '<div class="tal-proj__row">' +
+          '<code class="tal-proj__url" dir="ltr">' + esc(url) + "</code>" +
+          '<button class="btn ghost tal-copy" data-url="' + esc(url) + '">' + t("talCopyLink") + "</button>" +
+          '<button class="btn ghost tal-toggle" data-id="' + esc(p.id) + '" data-open="' + (p.is_open ? "1" : "0") + '">' +
+            (p.is_open ? t("talClose") : t("talReopen")) + "</button>" +
+        "</div></div>";
+    }).join("");
+
+    host.querySelectorAll(".tal-copy").forEach(function (b) {
+      b.onclick = function () {
+        var done = function () { b.textContent = t("talCopied");
+          setTimeout(function () { b.textContent = t("talCopyLink"); }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(done, done);
+        else done();
+      };
+    });
+    // Closing a project is the one destructive-ish act here: it takes a live
+    // public link offline, so it confirms first.
+    host.querySelectorAll(".tal-toggle").forEach(function (b) {
+      b.onclick = async function () {
+        var open = b.dataset.open === "1";
+        if (open && !confirm(ULANG === "ar"
+          ? "إغلاق التسجيل؟ سيتوقف الرابط العام عن قبول تسجيلات جديدة."
+          : "Close registration? The public link will stop accepting new entries.")) return;
+        b.disabled = true;
+        var res = await sb.from("talent_projects").update({ is_open: !open }).eq("id", b.dataset.id);
+        b.disabled = false;
+        if (res.error) { console.error("[talent] toggle failed:", res.error); return; }
+        loadTalent();
+      };
+    });
+  }
+
+  /* ---- filters ---------------------------------------------------------- */
+  function fillSel(id, opts, allLabel) {
+    var el = $(id); if (!el) return;
+    var keep = el.value;
+    el.innerHTML = '<option value="">' + esc(allLabel) + "</option>" +
+      opts.map(function (o) {
+        return '<option value="' + esc(o.v) + '">' + esc(o.t) + "</option>";
+      }).join("");
+    if (keep) el.value = keep;
+  }
+  function buildTalFilters() {
+    fillSel("talProject", talProjects.map(function (p) { return { v: p.id, t: p.title_ar }; }), t("talAllProjects"));
+    fillSel("talDept", talDepts.map(function (d) {
+      return { v: d.id, t: ULANG === "ar" ? d.name_ar : d.name_en };
+    }), t("talAllDepts"));
+    // Cities come from the DATA, not a list: whatever people actually typed.
+    var cities = [];
+    talRows.forEach(function (r) {
+      if (r.p.city && cities.indexOf(r.p.city) === -1) cities.push(r.p.city);
+    });
+    cities.sort();
+    fillSel("talCity", cities.map(function (c) { return { v: c, t: c }; }), t("talAllCities"));
+    fillSel("talExp", Object.keys(talT(TAL_EXP_T)).map(function (k) {
+      return { v: k, t: talT(TAL_EXP_T)[k] };
+    }), t("talAllExp"));
+    fillSel("talStatus", TAL_STATUS.map(function (k) {
+      return { v: k, t: talT(TAL_STATUS_T)[k] };
+    }), t("talAllStatus"));
+  }
+  function talFiltered() {
+    var q = ($("talQ").value || "").trim().toLowerCase();
+    var pj = $("talProject").value, dp = $("talDept").value, ct = $("talCity").value;
+    var ex = $("talExp").value, st = $("talStatus").value;
+    return talRows.filter(function (r) {
+      if (pj && r.project_id !== pj) return false;
+      if (dp && r.depts.indexOf(dp) === -1) return false;
+      if (ct && r.p.city !== ct) return false;
+      if (ex && r.p.experience !== ex) return false;
+      if (st && r.status !== st) return false;
+      if (q) {
+        var hay = [r.p.full_name, r.p.phone, r.p.email, r.p.city].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  /* ---- the table -------------------------------------------------------- */
+  function deptNames(ids) {
+    return ids.map(function (id) {
+      var d = talDepts.filter(function (x) { return x.id === id; })[0];
+      return d ? (ULANG === "ar" ? d.name_ar : d.name_en) : id;
+    });
+  }
+  function projectName(id) {
+    var p = talProjects.filter(function (x) { return x.id === id; })[0];
+    return p ? p.title_ar : "—";
+  }
+  // Digits only, country code forced: wa.me rejects a local 05… number.
+  function waLink(phone) {
+    var d = String(phone || "").replace(/\D+/g, "");
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.charAt(0) === "0") d = "966" + d.slice(1);
+    else if (d.length <= 10) d = "966" + d;
+    return "https://wa.me/" + d;
+  }
+
+  function renderTalent() {
+    var rows = talFiltered(), body = $("talBody");
+    $("talCount").textContent = rows.length;
+    $("talEmpty").hidden = rows.length > 0;
+    if (!rows.length) {
+      $("talEmpty").textContent = talRows.length ? t("talNoneSel") : t("talEmpty");
+      body.innerHTML = "";
+      return;
+    }
+    body.innerHTML = rows.map(function (r) {
+      var names = deptNames(r.depts);
+      return '<tr data-id="' + esc(r.id) + '">' +
+        "<td>" + esc(fmtDate(r.created_at)) + "</td>" +
+        '<td><button class="tal-name" data-id="' + esc(r.id) + '">' + esc(r.p.full_name || "—") + "</button></td>" +
+        "<td>" + esc(r.p.city || "—") + "</td>" +
+        '<td class="tal-depts" title="' + esc(names.join("، ")) + '">' +
+          esc(names.slice(0, 2).join("، ")) + (names.length > 2 ? " +" + (names.length - 2) : "") + "</td>" +
+        "<td>" + esc(talT(TAL_EXP_T)[r.p.experience] || "—") + "</td>" +
+        "<td>" + esc(projectName(r.project_id)) + "</td>" +
+        "<td>" + statusSelect(r) + "</td>" +
+        "<td>" + ownerSelect(r) + "</td>" +
+        '<td class="tal-contact">' +
+          '<a class="tal-ico" href="' + esc(waLink(r.p.phone)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(t("talWhats")) + '">WA</a>' +
+          (r.p.email ? '<a class="tal-ico" href="mailto:' + esc(r.p.email) + '" title="' + esc(t("talMail")) + '">@</a>' : "") +
+        "</td></tr>";
+    }).join("");
+
+    body.querySelectorAll(".tal-name").forEach(function (b) {
+      b.onclick = function () { openTalSheet(b.dataset.id); };
+    });
+    body.querySelectorAll(".tal-status").forEach(function (sel) {
+      sel.onchange = function () { saveTalField(sel.dataset.id, { status: sel.value }, sel); };
+    });
+    body.querySelectorAll(".tal-owner").forEach(function (sel) {
+      sel.onchange = function () {
+        saveTalField(sel.dataset.id, { assigned_to: sel.value || null }, sel);
+      };
+    });
+  }
+
+  function statusSelect(r) {
+    return '<select class="tal-status tal-st--' + esc(r.status) + '" data-id="' + esc(r.id) + '">' +
+      TAL_STATUS.map(function (k) {
+        return '<option value="' + k + '"' + (k === r.status ? " selected" : "") + ">" +
+          esc(talT(TAL_STATUS_T)[k]) + "</option>";
+      }).join("") + "</select>";
+  }
+  function ownerSelect(r) {
+    return '<select class="tal-owner" data-id="' + esc(r.id) + '">' +
+      '<option value="">' + esc(t("talUnassigned")) + "</option>" +
+      Object.keys(adminsById).map(function (id) {
+        return '<option value="' + esc(id) + '"' + (id === r.assigned_to ? " selected" : "") + ">" +
+          esc(adminsById[id]) + "</option>";
+      }).join("") + "</select>";
+  }
+
+  // One writer for status / owner / note. RLS decides whether it lands; a
+  // failure puts the control back rather than leaving the screen lying about
+  // what the database holds.
+  async function saveTalField(id, patch, el) {
+    if (el) el.disabled = true;
+    var res = await sb.from("talent_applications").update(patch).eq("id", id);
+    if (el) el.disabled = false;
+    if (res.error) {
+      console.error("[talent] save failed:", res.error);
+      loadTalent();
+      return false;
+    }
+    talRows.forEach(function (r) { if (r.id === id) Object.assign(r, patch); });
+    if (patch.status && el) el.className = "tal-status tal-st--" + patch.status;
+    return true;
+  }
+
+  /* ---- the applicant sheet ---------------------------------------------- */
+  function openTalSheet(id) {
+    var r = talRows.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    var p = r.p;
+    $("talSheetName").textContent = p.full_name || "—";
+    $("talSheetMeta").textContent = [p.city, projectName(r.project_id),
+      talT(TAL_EXP_T)[p.experience], talT(TAL_AVAIL_T)[r.availability]]
+      .filter(Boolean).join(" · ");
+
+    function row(k, v) {
+      return v ? '<div class="tal-kv"><span>' + esc(k) + "</span><div>" + v + "</div></div>" : "";
+    }
+    $("talSheetBody").innerHTML =
+      row(t("talApplied"), esc(fmtDateTime(r.created_at))) +
+      row("WhatsApp", '<a href="' + esc(waLink(p.phone)) + '" target="_blank" rel="noopener noreferrer" dir="ltr">' + esc(p.phone) + "</a>") +
+      row(t("talMail"), p.email ? '<a href="mailto:' + esc(p.email) + '" dir="ltr">' + esc(p.email) + "</a>" : "") +
+      row(t("talThDepts"), esc(deptNames(r.depts).join("، "))) +
+      // http/https only; the applicant typed this and it is rendered as an href.
+      row(t("talPortfolio"), /^https?:\/\//i.test(p.portfolio_url || "")
+        ? '<a href="' + esc(p.portfolio_url) + '" target="_blank" rel="noopener noreferrer" dir="ltr">' + esc(p.portfolio_url) + "</a>"
+        : esc(p.portfolio_url || "")) +
+      row(t("talFuture"), p.future_consent ? esc(t("talYes")) : esc(t("talNo"))) +
+      row(t("talIntro"), p.intro ? '<p class="tal-intro">' + esc(p.intro) + "</p>" : "") +
+      '<div class="tal-kv"><span>' + esc(t("talNote")) + "</span><div>" +
+        '<textarea class="tal-note" id="talNote" rows="4"></textarea>' +
+        '<span class="tal-note__state" id="talNoteState"></span>' +
+      "</div></div>";
+    $("talNote").value = r.note || "";
+
+    // Debounced, like the coverage workspace's notes: a note is someone typing,
+    // not a form they submit.
+    var timer = null;
+    $("talNote").addEventListener("input", function () {
+      var state = $("talNoteState");
+      state.textContent = t("talSaving");
+      clearTimeout(timer);
+      timer = setTimeout(async function () {
+        var ok = await saveTalField(id, { note: $("talNote").value });
+        state.textContent = ok ? t("talNoteSaved") : "";
+      }, 600);
+    });
+
+    $("talSheet").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeTalSheet() {
+    $("talSheet").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ---- CSV -------------------------------------------------------------- */
+  // Excel opens CSV; a real .xlsx would mean a library and a build step, and
+  // this project has neither. The BOM is what makes Excel read the Arabic as
+  // UTF-8 instead of mojibake — without it every name arrives scrambled.
+  function talExportCsv() {
+    var rows = talFiltered();
+    var head = [t("talApplied"), t("talThName"), t("talThCity"), "Phone", "Email",
+                t("talThDepts"), t("talThExp"), "Availability", t("talThProject"),
+                t("talThStatus"), t("talThOwner"), t("talPortfolio"), t("talFuture"), t("talNote")];
+    function cell(v) {
+      var s = String(v == null ? "" : v);
+      // A leading =, +, - or @ makes Excel treat the cell as a formula.
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var lines = [head.map(cell).join(",")];
+    rows.forEach(function (r) {
+      var owner = adminsById[r.assigned_to] || "";
+      lines.push([
+        fmtDateTime(r.created_at), r.p.full_name, r.p.city, r.p.phone, r.p.email,
+        deptNames(r.depts).join(" | "), talT(TAL_EXP_T)[r.p.experience] || "",
+        talT(TAL_AVAIL_T)[r.availability] || "", projectName(r.project_id),
+        talT(TAL_STATUS_T)[r.status] || r.status, owner,
+        r.p.portfolio_url, r.p.future_consent ? t("talYes") : t("talNo"), r.note
+      ].map(cell).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "scene-one-talent-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  /* ---- wiring ----------------------------------------------------------- */
+  ["talQ","talProject","talDept","talCity","talExp","talStatus"].forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener(id === "talQ" ? "input" : "change", renderTalent);
+  });
+  if ($("talReset")) $("talReset").onclick = function () {
+    ["talQ","talProject","talDept","talCity","talExp","talStatus"].forEach(function (id) {
+      if ($(id)) $(id).value = "";
+    });
+    renderTalent();
+  };
+  if ($("talExport")) $("talExport").onclick = talExportCsv;
+
+  /* Creating a project is an INSERT under RLS (staff only, enforced by the
+     policy). The slug is the public URL, so it is validated here and unique in
+     the database — the index is what actually prevents a collision, this only
+     gives a better message than a constraint violation. */
+  if ($("talNewGo")) $("talNewGo").onclick = async function () {
+    var err = $("talNewErr");
+    var title = ($("talNewTitle").value || "").trim();
+    var slug = ($("talNewSlug").value || "").trim().toLowerCase();
+    function bad(msg) { err.textContent = msg; err.hidden = false; return false; }
+    err.hidden = true;
+    if (!title) return bad(t("talNeedTitle"));
+    if (!/^[a-z0-9-]{2,60}$/.test(slug)) return bad(t("talBadSlug"));
+    if (talProjects.some(function (p) { return p.slug === slug; })) return bad(t("talSlugTaken"));
+    $("talNewGo").disabled = true;
+    var res = await sb.from("talent_projects").insert({ slug: slug, title_ar: title });
+    $("talNewGo").disabled = false;
+    if (res.error) {
+      // 23505 is the unique index firing — two people creating the same slug.
+      return bad(res.error.code === "23505" ? t("talSlugTaken") : String(res.error.message || ""));
+    }
+    $("talNewTitle").value = ""; $("talNewSlug").value = "";
+    loadTalent();
+  };
+  if ($("talSheetX")) $("talSheetX").onclick = closeTalSheet;
+  if ($("talSheetClose")) $("talSheetClose").onclick = closeTalSheet;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("talSheet") && !$("talSheet").hidden) closeTalSheet();
+  });
 })();

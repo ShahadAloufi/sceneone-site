@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فرص المشاركة | Scene One</title>
+  <meta name="description" content="سجّل اهتمامك بالمشاركة في مشاريع سين ون السينمائية.">
+  <!-- An expression of interest is not a job posting; keep it out of search. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/favicon-v2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/talent.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="tl">
+  <div class="tl-wrap">
+    <a class="tl-brand" href="/"><img src="assets/scene-one-mark-v5-ink.svg" alt="Scene One"></a>
+
+    <!-- Filled from /api/talent-apply?p=<slug>; the project is never trusted
+         from the URL beyond its slug. -->
+    <header class="tl-head" id="head" hidden>
+      <p class="tl-kicker" id="kicker"></p>
+      <h1 class="tl-h1" id="title"></h1>
+      <p class="tl-lede" id="blurb"></p>
+    </header>
+
+    <p class="tl-msg" id="loading">جارٍ التحميل…</p>
+    <div class="tl-err" id="gate" hidden></div>
+
+    <form id="form" novalidate hidden>
+      <div class="tl-err" id="err" hidden></div>
+
+      <section class="tl-sec">
+        <h2 class="tl-sec__h">بيانات التواصل</h2>
+        <div class="tl-field" data-f="fullName">
+          <label class="tl-lbl" for="f-name">الاسم الكامل</label>
+          <input id="f-name" type="text" autocomplete="name" required>
+        </div>
+        <div class="tl-field" data-f="city">
+          <label class="tl-lbl" for="f-city">المدينة</label>
+          <input id="f-city" type="text" autocomplete="address-level2" placeholder="مثلاً: القطيف، الرياض" required>
+        </div>
+        <div class="tl-field" data-f="phone">
+          <label class="tl-lbl" for="f-phone">رقم الجوال / واتساب</label>
+          <input id="f-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5X XXX XXXX" required>
+        </div>
+        <div class="tl-field" data-f="email">
+          <label class="tl-lbl" for="f-email">البريد الإلكتروني <span class="tl-opt">(اختياري)</span></label>
+          <input id="f-email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">
+        </div>
+      </section>
+
+      <section class="tl-sec">
+        <h2 class="tl-sec__h">مجالات اهتمامك</h2>
+        <p class="tl-hint" style="margin:-12px 0 16px">يمكنك اختيار أكثر من مجال.</p>
+        <div class="tl-field" data-f="departments">
+          <div class="tl-checks" id="depts"></div>
+        </div>
+      </section>
+
+      <section class="tl-sec">
+        <h2 class="tl-sec__h">خبرتك وتوفرك</h2>
+        <div class="tl-field" data-f="experience">
+          <label class="tl-lbl" for="f-exp">مستوى الخبرة</label>
+          <select id="f-exp" required>
+            <option value="">اختر مستوى خبرتك</option>
+            <option value="professional">لدي خبرة مهنية</option>
+            <option value="independent">لدي تجارب مستقلة أو طلابية</option>
+            <option value="beginner">مبتدئ وأرغب في اكتساب الخبرة</option>
+          </select>
+        </div>
+        <div class="tl-field" data-f="availability">
+          <label class="tl-lbl" for="f-avail">مدى التوفر</label>
+          <select id="f-avail" required>
+            <option value="">اختر الأنسب لك</option>
+            <option value="soon">متاح للنقاش والتنسيق قريبًا</option>
+            <option value="depends">يعتمد على الموعد وطبيعة المشاركة</option>
+            <option value="later">مهتم بالتعاون في وقت لاحق</option>
+          </select>
+        </div>
+        <div class="tl-field" data-f="portfolio">
+          <label class="tl-lbl" for="f-portfolio">رابط أعمالك السابقة <span class="tl-opt">(اختياري)</span></label>
+          <input id="f-portfolio" type="url" dir="ltr" placeholder="https://" inputmode="url" spellcheck="false">
+        </div>
+        <div class="tl-field" data-f="intro">
+          <label class="tl-lbl" for="f-intro">نبذة مختصرة عنك <span class="tl-opt">(اختياري)</span></label>
+          <textarea id="f-intro" rows="4" maxlength="2000"></textarea>
+        </div>
+      </section>
+
+      <section class="tl-sec">
+        <h2 class="tl-sec__h">قبل الإرسال</h2>
+        <div class="tl-consents">
+          <div class="tl-field" data-f="consent" style="margin:0">
+            <label class="tl-check">
+              <input type="checkbox" id="f-consent" required>
+              <span>أوافق على أن تحتفظ سين ون ببياناتي وتتواصل معي بشأن هذا المشروع.</span>
+            </label>
+          </div>
+          <label class="tl-check">
+            <input type="checkbox" id="f-future">
+            <span>أرغب أيضًا في أن تتواصل معي سين ون بشأن مشاريع مستقبلية.</span>
+          </label>
+        </div>
+
+        <!-- Honeypot. Not a real field; see .tl-hp. -->
+        <div class="tl-hp" aria-hidden="true">
+          <label for="f-company">Company</label>
+          <input id="f-company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="tl-actions">
+          <button class="tl-submit" id="submit" type="submit">إرسال التسجيل</button>
+          <p class="tl-note">
+            التسجيل هنا هو تعبير عن الاهتمام بالمشاركة، وليس عرض عمل ولا التزامًا تعاقديًا من أي طرف.
+            يمكنك طلب حذف بياناتك في أي وقت عبر
+            <a href="mailto:sceneone.info@gmail.com" dir="ltr">sceneone.info@gmail.com</a>.
+          </p>
+        </div>
+      </section>
+    </form>
+
+    <div id="done" hidden>
+      <h1 class="tl-done__h">وصلنا تسجيلك</h1>
+      <p class="tl-msg">
+        شكرًا لاهتمامك. سنراجع التسجيلات ونتواصل مع المناسبين لطبيعة المشروع ومرحلته.
+        لا يعني وصول التسجيل التزامًا بالمشاركة من أي طرف.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/talent.js"></script>
+</body>
+</html>

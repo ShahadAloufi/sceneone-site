@@ -1094,6 +1094,66 @@ the desktop design itself all still hold.
     left in place deliberately rather than deleted.
 
 
+**Recently shipped (2026-12-19) — Production Talent, a new subsystem:**
+
+- **A public expression-of-interest form (`/talent?p=<slug>`) and a staff-only
+  dashboard section**, so Scene One can collect crew for a film project. First
+  project: «ليس حرج». **SQL applied 2026-12-19** (`supabase/talent-schema.sql`,
+  idempotent).
+- **FIVE TABLES, and the split is the design.** `talent_profiles` is the
+  PERSON, deduped on a normalised phone (`phone_key`: country code and leading
+  zero stripped, so `+966 5x` and `05x` are one person). `talent_applications`
+  is profile × project and carries the status, the internal note and the
+  assignee — facts about an application, not about a person. A second project
+  therefore costs one application row, never a second copy of someone.
+  `talent_departments` is a TABLE, not an enum: adding one is a row.
+- ⚠️ **STAFF ONLY, and it is the database that says so.** Every `talent_*`
+  policy is `is_staff()`. **A reader must never be added** — a reader passes
+  `is_admin` but not `is_staff`, and an applicant's phone number is not theirs
+  to browse. Same rule as the `member-cards` bucket. The hidden nav button is a
+  convenience over that gate, not the gate.
+- **THE ADMIN SIDE ADDED NO SERVERLESS FUNCTION.** Staff read and write
+  `talent_*` straight from the browser under RLS, the way the kanban already
+  writes `co_reader_id`. Only the PUBLIC submission needed a function, because
+  an applicant has no session at all.
+  ⚠️ **That takes `/api` to 12**, exactly the old Hobby ceiling. The team shows
+  Pro but a thirteenth has still never been tested — count before adding.
+- **`api/talent-apply.js` is one file with two branches**, GET (the project +
+  departments the form draws) and POST (submit), the shape `api/questions.js`
+  uses. There is **no anon RLS policy anywhere** in the subsystem, so going
+  round this file to PostgREST reaches nothing.
+  - **Spam: a honeypot plus an HMAC-SIGNED fill-time token.** Unsigned, a bot
+    would just post an old timestamp and skip the minimum fill time. Keyed on
+    the service-role key — server-only and already required here, which beats a
+    new env var nobody sets (this project has lost a day to exactly that).
+  - **A closed or unknown project returns the SAME 404**, so a retired link
+    cannot be used to probe which projects exist.
+  - **The notification can never fail the request.** The applicant has done
+    their part; an unsent notice is our problem. No `RESEND_API_KEY` = no email,
+    row still saved.
+- ⚠️ **`is_open` defaults to TRUE.** A project row is a LIVE PUBLIC FORM the
+  moment the code is deployed. «ليس حرج» was closed by hand before the first
+  push and is reopened from the dashboard.
+- **The public page follows a brief that contradicts itself.** It asks for
+  "IBM Plex Sans Arabic" AND "maintain Scene One's existing typography" — but
+  Plex Arabic was removed from this codebase in August and Arabic is Tajawal
+  everywhere. **It uses Tajawal.** One line in `talent.html` to reverse.
+  Otherwise the brief is followed literally: white ground, black type, grey
+  secondary, NO accent (the brand red appears nowhere), no cards, borders,
+  shadows or illustrations, grey-filled inputs, labels above, single column.
+- **CSV, not xlsx** — a real `.xlsx` needs a library and a build step, and this
+  project has neither. ⚠️ **The BOM is load-bearing**: without `\ufeff` Excel
+  reads every Arabic name as mojibake. Cells opening `= + - @` are prefixed so
+  Excel cannot treat them as formulas.
+- **WhatsApp links normalise the number** — `wa.me` rejects a local `05…`, so
+  it is forced to `966…`.
+- ⚠️ **Open:** «مجال آخر» is seeded under `stage = 'distribution'`, so it renders
+  inside «العرض والتوزيع» instead of standing alone as a catch-all. And the
+  department list is GLOBAL — every project offers all 15. The brief wants the
+  system reusable, and a future writers'-room project would want the writing
+  department (seeded then deactivated, never deleted, for exactly that reason).
+  Per-project departments means one join table and no new function.
+
 **Recently shipped (2026-12-02) — V2 continued: one job per section:**
 
 - **A reader filling a report found themselves writing the same note in three

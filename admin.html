@@ -158,6 +158,10 @@
         <svg class="adm-navitem__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="adm-navitem__txt" data-i18n="navAdmins">إدارة المشرفين</span>
       </button>
+      <button class="adm-navitem" data-tab="talent" id="talentTabBtn" hidden>
+        <svg class="adm-navitem__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m19 8 2 2 4-4"/></svg>
+        <span class="adm-navitem__txt" data-i18n="navTalent">الكفاءات الإنتاجية</span>
+      </button>
     </nav>
 
     <div class="adm-side__foot">
@@ -432,6 +436,83 @@
       </form>
     </div>
   </section>
+
+  <!-- PRODUCTION TALENT. Staff only, and that is enforced in the DATABASE, not
+       here: every talent_* policy is is_staff(), so a reader who forced this
+       panel open would get empty arrays from PostgREST. The nav button being
+       hidden is a convenience, as everywhere else in this file. -->
+  <section class="adm-panel" id="tab-talent" hidden>
+    <div class="adm-panel__head">
+      <div class="adm-panel__title">
+        <h2 data-i18n="talentTitle">الكفاءات الإنتاجية</h2>
+        <p class="adm-panel__sub" data-i18n="talentSub">تسجيلات المهتمين بالمشاركة في مشاريع سين ون</p>
+      </div>
+      <div class="tal-head-actions">
+        <button class="btn ghost" id="talExport" data-i18n="talExport">تصدير CSV</button>
+      </div>
+    </div>
+
+    <!-- Projects: the registration link lives here, and so does the switch that
+         closes it. -->
+    <div class="tal-projects" id="talProjects"></div>
+    <details class="tal-new">
+      <summary data-i18n="talNewProject">مشروع جديد</summary>
+      <div class="tal-new__row">
+        <input type="text" id="talNewTitle" data-i18n-ph="talNewTitlePh" placeholder="اسم المشروع">
+        <input type="text" id="talNewSlug" dir="ltr" data-i18n-ph="talNewSlugPh" placeholder="laysa-haraj">
+        <button class="btn" id="talNewGo" data-i18n="talCreate">إنشاء</button>
+      </div>
+      <p class="tal-new__hint" data-i18n="talNewHint">يصبح الرابط العام: /talent?p=&lt;المعرّف&gt;</p>
+      <p class="tal-new__err" id="talNewErr" hidden></p>
+    </details>
+
+    <div class="tal-filters">
+      <input type="search" id="talQ" class="tal-search" data-i18n-ph="talSearchPh" placeholder="ابحث بالاسم أو الجوال أو البريد">
+      <select id="talProject"></select>
+      <select id="talDept"></select>
+      <select id="talCity"></select>
+      <select id="talExp"></select>
+      <select id="talStatus"></select>
+      <button class="btn ghost" id="talReset" data-i18n="talReset">مسح</button>
+    </div>
+
+    <div class="adm-tablehead">
+      <h3><span data-i18n="talListTitle">المتقدّمون</span> <span class="adm-count" id="talCount">0</span></h3>
+    </div>
+    <div class="adm-tablewrap">
+      <table class="adm-table">
+        <thead><tr>
+          <th data-i18n="thDate">التاريخ</th>
+          <th data-i18n="talThName">الاسم</th>
+          <th data-i18n="talThCity">المدينة</th>
+          <th data-i18n="talThDepts">المجالات</th>
+          <th data-i18n="talThExp">الخبرة</th>
+          <th data-i18n="talThProject">المشروع</th>
+          <th data-i18n="talThStatus">الحالة</th>
+          <th data-i18n="talThOwner">المسؤول</th>
+          <th data-i18n="talThContact">تواصل</th>
+        </tr></thead>
+        <tbody id="talBody"></tbody>
+      </table>
+      <p class="adm-empty" id="talEmpty" hidden data-i18n="talEmpty">لا توجد تسجيلات بعد.</p>
+    </div>
+  </section>
+
+  <!-- The applicant sheet. One panel reused for whoever is open, so there is
+       never a stale second copy of someone's details in the DOM. -->
+  <div class="tal-sheet" id="talSheet" hidden>
+    <div class="tal-sheet__scrim" id="talSheetClose"></div>
+    <aside class="tal-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="talSheetName">
+      <header class="tal-sheet__head">
+        <div>
+          <h3 id="talSheetName"></h3>
+          <p class="tal-sheet__meta" id="talSheetMeta"></p>
+        </div>
+        <button class="tal-sheet__x" id="talSheetX" aria-label="إغلاق">&times;</button>
+      </header>
+      <div class="tal-sheet__body" id="talSheetBody"></div>
+    </aside>
+  </div>
 
   </div><!-- /.adm-main -->
 </div>

@@ -1,0 +1,135 @@
+/* /talent — the public expression-of-interest form.
+   Deliberately the plainest page on the site: white ground, black type, grey
+   for the secondary, and NO accent. The brand red appears nowhere, there are
+   no cards, borders, shadows or illustrations. It should read as a form, not
+   as a landing page.
+   It links styles.css for the font variables and nothing else; every rule a
+   control needs is here, so a change to the marketing pages cannot move it. */
+
+.tl {
+  --tl-ink:   #111111;
+  --tl-grey:  #6b6b6b;   /* labels, help text, the quiet half */
+  --tl-line:  #e3e3e3;   /* the only rules on the page: section separators */
+  --tl-field: #f4f4f4;   /* the input fill the brief asks for (= --lx-cream) */
+  --tl-focus: #111111;
+
+  background: #ffffff;
+  color: var(--tl-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.tl * { box-sizing: border-box; }
+
+.tl-wrap {
+  max-inline-size: 640px;          /* one column, a readable measure */
+  margin-inline: auto;
+  padding: 48px 20px 96px;
+}
+
+/* ---- head ---- */
+.tl-brand { display: block; margin-block-end: 44px; }
+.tl-brand img { height: 30px; width: auto; display: block; }
+.tl-kicker { margin: 0 0 8px; font-size: 13px; color: var(--tl-grey); }
+.tl-h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; font-weight: 700; }
+.tl-lede { margin: 0; font-size: 15px; line-height: 1.85; color: var(--tl-grey); }
+.tl-head { margin-block-end: 40px; }
+
+/* ---- sections: separated by one hairline, no boxes ---- */
+.tl-sec { padding-block: 32px; border-block-start: 1px solid var(--tl-line); }
+.tl-sec:first-of-type { border-block-start: 0; padding-block-start: 0; }
+.tl-sec__h { margin: 0 0 20px; font-size: 16px; font-weight: 700; }
+
+.tl-field { margin-block-end: 22px; }
+.tl-field:last-child { margin-block-end: 0; }
+.tl-lbl { display: block; margin-block-end: 7px; font-size: 14px; font-weight: 500; }
+.tl-opt { font-weight: 400; color: var(--tl-grey); }
+.tl-hint { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--tl-grey); }
+
+/* ---- controls: a grey fill, no border until focus ---- */
+.tl input[type="text"],
+.tl input[type="tel"],
+.tl input[type="email"],
+.tl input[type="url"],
+.tl select,
+.tl textarea {
+  inline-size: 100%;
+  font: inherit;
+  font-size: 16px;                 /* below 16 and iOS zooms the page on focus */
+  color: var(--tl-ink);
+  background: var(--tl-field);
+  border: 1px solid transparent;   /* reserved, so focus does not reflow */
+  border-radius: 6px;
+  padding: 13px 14px;
+  min-block-size: 50px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.tl textarea { min-block-size: 124px; line-height: 1.7; resize: vertical; }
+.tl ::placeholder { color: #9b9b9b; }
+
+/* The native arrow goes with appearance:none, so draw one on the reading edge.
+   `left` in RTL, and the rule flips with the document rather than assuming. */
+.tl select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b6b6b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+  padding-inline-start: 14px;
+  padding-inline-end: 38px;
+}
+html[dir="ltr"] .tl select { background-position: right 14px center; }
+
+/* ⚠️ A VISIBLE focus ring is a requirement, not decoration: this form is
+   keyboard-navigable and the fields have no resting border to thicken. */
+.tl :focus-visible {
+  outline: 2px solid var(--tl-focus);
+  outline-offset: 2px;
+}
+.tl input:focus, .tl select:focus, .tl textarea:focus { border-color: #c9c9c9; }
+
+/* ---- checkboxes: the native control, sized up ---- */
+.tl-checks { display: grid; gap: 2px; }
+.tl-check {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 9px 0; cursor: pointer; font-size: 15px; line-height: 1.6;
+}
+.tl-check input {
+  inline-size: 19px; block-size: 19px; margin: 2px 0 0; flex: 0 0 auto;
+  accent-color: #111111; cursor: pointer;
+}
+.tl-consents { margin-block-start: 4px; display: grid; gap: 10px; }
+.tl-consents .tl-check { align-items: flex-start; font-size: 14px; color: var(--tl-ink); }
+
+/* ---- submit ---- */
+.tl-actions { margin-block-start: 36px; }
+.tl-submit {
+  inline-size: 100%;
+  font: inherit; font-size: 16px; font-weight: 600;
+  background: #111111; color: #ffffff;
+  border: 0; border-radius: 6px; padding: 16px 24px; cursor: pointer;
+}
+.tl-submit:hover { background: #000000; }
+.tl-submit[disabled] { opacity: .55; cursor: default; }
+.tl-note { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: var(--tl-grey); }
+
+/* ---- states ---- */
+.tl-err {
+  margin: 0 0 20px; padding: 12px 14px; border-radius: 6px;
+  background: #f4f4f4; font-size: 14px; line-height: 1.6; color: var(--tl-ink);
+}
+.tl-field--bad input, .tl-field--bad select, .tl-field--bad textarea { border-color: #9b9b9b; }
+.tl-msg { font-size: 15px; line-height: 1.9; color: var(--tl-grey); }
+.tl-done__h { margin: 0 0 10px; font-size: 24px; font-weight: 700; color: var(--tl-ink); }
+
+/* The honeypot. Off-screen rather than display:none — some bots skip anything
+   that is not rendered — and out of the accessibility tree and tab order, so
+   nobody using a keyboard or a screen reader can land in it by accident. */
+.tl-hp {
+  position: absolute; inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .tl-wrap { padding: 32px 18px 72px; }
+  .tl-h1 { font-size: 25px; }
+  .tl-sec { padding-block: 26px; }
+}

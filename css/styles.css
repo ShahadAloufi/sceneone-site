@@ -2887,3 +2887,128 @@ html[dir="ltr"] .overlay__go { transform: scaleX(-1); }
 .lang-toggle-group--overlay .lang-btn { color: var(--lx-ink, #2a2622); padding: 8px 12px; font-size: 13px; }
 .lang-toggle-group--overlay .lang-btn:hover { color: #000; }
 
+
+/* ===================== PRODUCTION TALENT (admin) =========================
+   Scoped tal-* so none of it can reach the scripts tables. It reuses the
+   admin shell — .adm-panel, .adm-table, .adm-count — and only adds what the
+   section genuinely has that nothing else does: the project link rows, the
+   filter bar, the status chips and the applicant sheet.
+   ======================================================================= */
+
+.tal-head-actions { display: flex; gap: 10px; align-items: center; }
+
+/* ---- projects ---- */
+.tal-projects { display: grid; gap: 10px; margin-block-end: 22px; }
+.tal-proj {
+  border: 1px solid var(--adm-line, #e7e2da);
+  border-radius: 10px; padding: 14px 16px;
+}
+.tal-proj__main { display: flex; align-items: center; gap: 10px; margin-block-end: 10px; flex-wrap: wrap; }
+.tal-proj__name { font-weight: 700; font-size: 15px; }
+.tal-proj__state {
+  font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  background: #ece9e4; color: #6f665e;
+}
+.tal-proj__state.is-open { background: #e5f3ea; color: #1f6b3f; }
+.tal-proj__n {
+  margin-inline-start: auto; font-size: 12px; color: #6f665e;
+  background: #f3efe8; border-radius: 999px; padding: 3px 10px;
+}
+.tal-proj__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tal-proj__url {
+  flex: 1 1 260px; min-inline-size: 0;
+  font-size: 12.5px; color: #6f665e; background: #f7f5f1;
+  padding: 8px 10px; border-radius: 7px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---- filters ---- */
+.tal-filters {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin-block-end: 18px;
+}
+.tal-filters select, .tal-search {
+  font: inherit; font-size: 13.5px; color: inherit;
+  background: #fff; border: 1px solid var(--adm-line, #e7e2da);
+  border-radius: 8px; padding: 9px 11px;
+}
+.tal-search { flex: 1 1 240px; min-inline-size: 180px; }
+
+/* ---- table bits ---- */
+.tal-name {
+  font: inherit; font-weight: 600; color: inherit;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.tal-depts { max-inline-size: 220px; font-size: 13px; color: #6f665e; }
+.tal-status, .tal-owner {
+  font: inherit; font-size: 12.5px; border-radius: 999px;
+  border: 1px solid var(--adm-line, #e7e2da); background: #fff;
+  padding: 5px 9px; max-inline-size: 170px;
+}
+/* The status carries its own colour so a board can be read at a glance.
+   Deliberately NOT red for "not selected": it is an outcome, not a fault. */
+.tal-st--new               { background: #eef2f7; border-color: #d8e0ea; }
+.tal-st--under_review      { background: #fdf3e2; border-color: #f0dfbe; }
+.tal-st--contacted         { background: #eaf1fb; border-color: #d2e0f5; }
+.tal-st--meeting_scheduled { background: #efeafc; border-color: #ded3f6; }
+.tal-st--potential         { background: #e8f4ee; border-color: #cfe7db; }
+.tal-st--confirmed         { background: #dff0e4; border-color: #b9ddc4; }
+.tal-st--not_selected      { background: #f1efec; border-color: #e0dbd4; color: #6f665e; }
+
+.tal-contact { white-space: nowrap; }
+.tal-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 30px; block-size: 30px; margin-inline-end: 5px;
+  border: 1px solid var(--adm-line, #e7e2da); border-radius: 8px;
+  font-size: 12px; font-weight: 700; color: #6f665e; text-decoration: none;
+}
+.tal-ico:hover { color: #15110f; border-color: #c9c2b8; }
+
+/* ---- the applicant sheet ---- */
+.tal-sheet { position: fixed; inset: 0; z-index: 80; }
+.tal-sheet__scrim { position: absolute; inset: 0; background: rgba(20,16,14,.42); }
+.tal-sheet__panel {
+  position: absolute; inset-block: 0; inset-inline-end: 0;
+  inline-size: min(460px, 100%); background: #fff;
+  display: flex; flex-direction: column;
+  box-shadow: 0 0 40px rgba(0,0,0,.18);
+}
+.tal-sheet__head {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 20px 22px; border-block-end: 1px solid var(--adm-line, #e7e2da);
+}
+.tal-sheet__head h3 { margin: 0 0 4px; font-size: 18px; }
+.tal-sheet__meta { margin: 0; font-size: 13px; color: #6f665e; line-height: 1.6; }
+.tal-sheet__x {
+  margin-inline-start: auto; background: none; border: 0;
+  font-size: 26px; line-height: 1; color: #6f665e; cursor: pointer; padding: 0 4px;
+}
+.tal-sheet__body { padding: 20px 22px 32px; overflow: auto; }
+.tal-kv { margin-block-end: 16px; font-size: 14px; }
+.tal-kv > span {
+  display: block; margin-block-end: 5px;
+  font-size: 12px; color: #8a8178; letter-spacing: .02em;
+}
+.tal-kv a { color: #15110f; }
+.tal-intro { margin: 0; line-height: 1.8; white-space: pre-wrap; }
+.tal-note {
+  inline-size: 100%; font: inherit; font-size: 14px; line-height: 1.6;
+  border: 1px solid var(--adm-line, #e7e2da); border-radius: 8px;
+  padding: 10px 12px; resize: vertical;
+}
+.tal-note__state { display: block; margin-block-start: 5px; font-size: 12px; color: #8a8178; }
+
+@media (max-width: 720px) {
+  .tal-filters select, .tal-search { flex: 1 1 100%; }
+  .tal-sheet__panel { inline-size: 100%; }
+}
+.tal-new { margin-block-end: 22px; font-size: 14px; }
+.tal-new > summary { cursor: pointer; color: #6f665e; padding: 6px 0; }
+.tal-new__row { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: 10px; }
+.tal-new__row input {
+  font: inherit; font-size: 13.5px; flex: 1 1 180px;
+  border: 1px solid var(--adm-line, #e7e2da); border-radius: 8px; padding: 9px 11px;
+}
+.tal-new__hint { margin: 8px 0 0; font-size: 12px; color: #8a8178; }
+.tal-new__err { margin: 8px 0 0; font-size: 13px; color: #a82405; }
